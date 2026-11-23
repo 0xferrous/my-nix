@@ -23,6 +23,15 @@
 
   fr.agent.impermanence.enable = false;
 
+  # Use the repository's Cachix cache for this sandbox target.
+  nix.settings = {
+    substituters = [ "https://0xferrous.cachix.org" ];
+    trusted-substituters = [ "https://0xferrous.cachix.org" ];
+    trusted-public-keys = [
+      "0xferrous.cachix.org-1:p38oLu+8I+EwBW6NCl+ffI8qn+WOtUeRzES/dYNuSUE="
+    ];
+  };
+
   fr.agent.selfUpdate = {
     enable = false;
     workspace = "/workspace";
