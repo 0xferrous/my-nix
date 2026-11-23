@@ -70,6 +70,12 @@ switch-agent-nixos:
 switch-agent-hm:
   nh home switch . -c agent
 
+switch-agent-microsandbox-nixos:
+  nh -e sudo os switch . --hostname agent-microsandbox
+
+switch-agent-microsandbox-hm:
+  nh home switch . -c agent-microsandbox
+
 # Run the fr/kitty Noctalia plugin parser/search tests.
 test-fr-kitty:
   ./config/fr/home/Noctalia/plugins/fr-kitty/tests/run-tests.sh
