@@ -671,6 +671,7 @@ function M.setup_nix_plugins()
     "plugins.feed",
     "plugins.gitsigns",
     "plugins.harpoon",
+    "plugins.lean",
     "plugins.lsp",
     "plugins.lualine",
     "plugins.mini",
