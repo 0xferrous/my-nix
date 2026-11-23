@@ -551,11 +551,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1777456281,
-        "narHash": "sha256-Nf0j/os+7D1+pXgHePxxgQtqzN4oALV/UY4rQT6BmJM=",
+        "lastModified": 1795166070,
+        "narHash": "sha256-wTDGmNGgeToyh7T3zGchzDsB/oOmZMeWTq8RrIGT6i4=",
         "owner": "shazow",
         "repo": "foundry.nix",
-        "rev": "8f77bc850d6afe8458e105493ac150a21b3c4f51",
+        "rev": "ecf504ff4ed74ba6261d32f25ddf17ac60077793",
         "type": "github"
       },
       "original": {
