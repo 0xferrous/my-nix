@@ -41,6 +41,7 @@ local function setup_workspace()
   write_file(join(root, "main.dhall"), { "{ smoke = True }" })
   write_file(join(root, "config.toml"), { "smoke = true" })
   write_file(join(root, "main.ml"), { "let smoke = true" })
+  write_file(join(root, "main.lean"), { "def smoke : True := True.intro" })
   write_file(join(root, "dune-project"), { "(lang dune 3.0)", "(name smoke)" })
   write_file(join(root, "foundry.toml"), { "[profile.default]", "src = 'src'" })
   ensure_dir(join(root, "src"))
@@ -69,6 +70,11 @@ local function ensure_lsp_plugin_loaded()
 
   -- Open one file to make sure BufReadPre path is exercised.
   vim.cmd("edit " .. vim.fn.fnameescape("/tmp/lsp-smoke-bootstrap.lua"))
+
+  -- Lean's LSP and infoview are provided by lean.nvim, which is filetype-lazy.
+  pcall(function()
+    lze.trigger_load("Julian/lean.nvim")
+  end)
 end
 
 local function has_buf_keymap(buf, lhs)
@@ -106,6 +112,7 @@ local fixtures = {
   nushell = { path = "main.nu", filetype = "nu" },
   dhall_lsp_server = { path = "main.dhall", filetype = "dhall" },
   ocamllsp = { path = "main.ml", filetype = "ocaml" },
+  leanls = { path = "main.lean", filetype = "lean", extra_bins = { "lean" } },
   solar = { path = "src/Smoke.sol", filetype = "solidity" },
   zk = { path = "README.md", filetype = "markdown" },
   noir = { path = "README.md", filetype = "markdown" },
