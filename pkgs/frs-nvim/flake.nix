@@ -241,6 +241,7 @@
             ocaml-lsp-server = ocamlPackages.ocaml-lsp;
             ocamlformat = ocamlPackages.ocamlformat;
             zk = zk;
+            lean4 = leanPackages.lean4;
           };
 
           lspPackageOrder = [
@@ -261,6 +262,7 @@
             "ocaml-lsp-server"
             "ocamlformat"
             "zk"
+            "lean4"
           ];
 
           mkWrappedNvim = lib.makeOverridable (
@@ -335,6 +337,7 @@
                         night-owl-nvim
                         nvim-autopairs
                         nvim-lspconfig
+                        lean-nvim
                         nvim-luapad
                         nvim-nio
                         nvim-paredit
