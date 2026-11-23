@@ -159,6 +159,28 @@ Notes:
 
 These are not defined via `vim.keymap.set(...)` in this repo, but are enabled/configured here and are expected to be active.
 
+### lean.nvim (`lean` buffers)
+
+Enabled by `lua/plugins/lean.lua` with `mappings = true`, automatic infoview opening, and Lean terminal graphics. `<localleader>` is `<Space>` in this config. The mappings below are provided by upstream `lean.nvim`; they are not repo-defined mappings.
+
+| Mode | Key | Action | Source of activation |
+| --- | --- | --- | --- |
+| n | `<localleader>i` | Toggle the Lean infoview | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>p` | Pause or resume infoview pin updates | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>r` | Restart the Lean server for the current file | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>s` | Accept the first infoview suggestion | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>v` | Change infoview view options | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>x` | Add an infoview pin | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>c` | Clear infoview pins | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>dx` / `<localleader>dc` | Set or clear the infoview diff pin | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>dd` / `<localleader>dt` | Toggle automatic diff-pin behavior | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>w` / `<localleader>W` | Enable or disable infoview widgets | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader><Tab>` | Jump to the current infoview | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `<localleader>\\` | Reverse-look up the unicode abbreviation under the cursor | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+| n | `K` | Show interactive Lean hover information | `lua/plugins/lean.lua` + upstream `lean.nvim` defaults |
+
+Inside infoview windows, upstream `lean.nvim` also provides navigation and widget mappings such as `<CR>`, `K`, `gd`, `gD`, `gy`, `gK`, `]g` / `[g`, and `<localleader>g`. These are contextual plugin defaults rather than mappings defined in this repo.
+
 ### jj-conflict.nvim (buffers containing JJ conflict markers)
 
 Configured in `lua/plugins/misc.lua`. Upstream default mappings are buffer-local and only set while the current buffer contains JJ conflict markers. In those buffers, `[x` / `]x` are provided by `jj-conflict.nvim` rather than `vim-unimpaired`'s XML/HTML encode/decode mappings.
