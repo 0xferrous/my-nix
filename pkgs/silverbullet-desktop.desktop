@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SilverBullet
+GenericName=Personal Knowledge Management
+Comment=Markdown-based spaces with instant search and queries
+Exec=@exec@ %U
+Icon=silverbullet
+Terminal=false
+Categories=Office;TextEditor;Utility;
+Keywords=silverbullet;markdown;notes;pkm;knowledge;wiki;
+StartupNotify=true
+StartupWMClass=silverbullet
