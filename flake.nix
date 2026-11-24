@@ -130,6 +130,15 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Upstream niri flake: builds the compositor from the niri repo's latest
+    # commit instead of waiting for a nixpkgs release bump. The upstream flake
+    # builds from source and publishes no binary cache, so every bump means a
+    # Rust rebuild. Upstream dropped its rust-overlay input, so the package now
+    # builds against plain nixpkgs' rustc.
+    niri = {
+      url = "github:niri-wm/niri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     voxtype = {
       url = "github:peteonrails/voxtype";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -256,5 +256,15 @@ in
   llama-cpp-prism-vulkan = prismLlamaCpp "vulkan";
   # Short alias matching the upstream executable name.
   msb = final.microsandbox;
+  # Replace nixpkgs' release package with the upstream repo flake's build so
+  # `programs.niri.package` picks up compositor fixes between nixpkgs bumps.
+  # Use upstream's own overlay so niri is `callPackage`d against this flake's
+  # `final` pkgs (including the overlays applied here) instead of upstream's
+  # separate nixpkgs instance. Upstream builds from source with
+  # `version = shortRev` and publishes no binary cache, so every
+  # `nix flake update niri` costs a full Rust rebuild. Drop this entry to fall
+  # back to `pkgs.niri` from nixpkgs, which is substituted from
+  # cache.nixos.org.
+  niri = (inputs.niri.overlays.default final prev).niri;
   frsNvimPackage = inputs.frs-nvim.packages.${targetSystem}.default;
 }

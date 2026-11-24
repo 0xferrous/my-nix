@@ -974,6 +974,26 @@
         "type": "github"
       }
     },
+    "niri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795499982,
+        "narHash": "sha256-DQWSSUwnY424Vh0X2FytHJyn8oatage+eUrB5WMKlaQ=",
+        "owner": "niri-wm",
+        "repo": "niri",
+        "rev": "69a94bd64898bd83934a413721e7e010b05b720a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "niri-wm",
+        "repo": "niri",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -1588,6 +1608,7 @@
         "libgit2-patched": "libgit2-patched",
         "llm-agents": "llm-agents",
         "multiverse": "multiverse",
+        "niri": "niri",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
