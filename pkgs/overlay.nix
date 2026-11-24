@@ -161,6 +161,9 @@ in
   tolaria = final.callPackage ./tolaria/source.nix { };
   vicu = final.callPackage ./vicu.nix { };
   hibi = final.callPackage ./hibi.nix { };
+  # Closed-source Electron edition of SilverBullet (unfree: free for personal
+  # use, paid for work); wraps the official Linux AppImage.
+  silverbullet-desktop = final.callPackage ./silverbullet-desktop.nix { };
   lightpanda = final.callPackage ./lightpanda.nix { };
   # Upstream Lightpanda Agent Skills: the `lightpanda` skill at the repo root
   # plus its `pandascript` companion. Linked into ~/.agents/skills by

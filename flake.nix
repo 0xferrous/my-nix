@@ -218,12 +218,13 @@
       lib = inputs.nixpkgs.lib;
       nixpkgsConfig = {
         # Mirror config/agent/nixos.nix: allow only the unfree packages needed
-        # by the ChatGPT/Codex desktop app and the Android SDK used for the
-        # bb mobile APK.
+        # by the ChatGPT/Codex desktop app, the closed-source SilverBullet
+        # Desktop app, and the Android SDK used for the bb mobile APK.
         allowUnfreePredicate =
           pkg:
           builtins.elem (pkg.pname or "") [
             "codex-desktop"
+            "silverbullet-desktop"
             "android-sdk-build-tools"
             "android-sdk-cmdline-tools"
             "cmake"
@@ -369,6 +370,7 @@
                 framesh
                 tolaria
                 vicu
+                silverbullet-desktop
                 ;
               "bb-source" = pkgs.bbSource;
               "bb-android" = pkgs."bb-android";

@@ -24,6 +24,12 @@ update-package package:
 update-codex-desktop:
   ./pkgs/codex-desktop-update.sh
 
+# Refresh the silverbullet-desktop pin (version + both AppImage hashes) from
+# the SilverBullet desktop download page. Called directly rather than through
+# `update-package`, which would build the whole FHS dev-shell closure first.
+update-silverbullet-desktop:
+  ./pkgs/silverbullet-desktop-update.sh
+
 # Build codex-desktop, refreshing the pin and retrying only when the pinned
 # hash went stale (the `latest/` URL moves as OpenAI ships).
 build-codex-desktop:
