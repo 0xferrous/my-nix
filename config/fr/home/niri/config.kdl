@@ -745,3 +745,9 @@ layer-rule {
 }
 
 include "noctalia.kdl"
+
+// Written by the GlobalShortcuts portal backend (niri-global-shortcuts-portal):
+// each shortcut an application binds through org.freedesktop.portal.GlobalShortcuts
+// becomes a bind here, and niri live-reloads the file when it changes. Kept last
+// so portal shortcuts win conflicts with the binds above.
+include "portal-shortcuts.kdl"
