@@ -166,7 +166,9 @@ stdenv.mkDerivation (finalAttrs: {
     # use its command-based fallback. Keep replacements the same length so the
     # asar's file offsets stay valid.
     perl -0777pi -e '
-      $pluginCopy = s/\Qif("win32"!==tK().platform)return void await tA().cp(e,t,{recursive:!0,verbatimSymlinks:!0});\E/if("win32"!==tK().platform)return void await sA("cp",["-r","--no-preserve=mode","--",e,t]  );/g;
+      my $pluginCopyPat = q{if("win32"!==t$().platform)return void await tC().cp(e,t,{recursive:!0,verbatimSymlinks:!0});};
+      my $pluginCopyRep = q{if("win32"!==t$().platform)return void await i6("cp",["-r","--no-preserve=mode","--",e,t]  );};
+      $pluginCopy = s/\Q$pluginCopyPat\E/$pluginCopyRep/g;
       $detectLibcReport = s/\QisLinux() && process.report\E/false                      /g;
       END {
         die "unexpected bundled plugin copy count: $pluginCopy\n" unless $pluginCopy == 1;
