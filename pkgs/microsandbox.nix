@@ -17,12 +17,12 @@ stdenv.mkDerivation (
       {
         "x86_64-linux" = {
           arch = "x86_64";
-          msbHash = "sha256-AaOm1u63FuxyNf5RAj5WLxVKXZuuQ1eGZYC77GCn7RQ=";
+          msbHash = "sha256-v2LNI0FpCuEJ2V9D3B5//8XChIcQ4oxAVW5R2el7Qwo=";
           libkrunfwHash = "sha256-K3rAV1cMe4PqQY3biOW28XZ0J8O/NBg3zEcSP9yD4WE=";
         };
         "aarch64-linux" = {
           arch = "aarch64";
-          msbHash = "sha256-cp/cOUzGCdspkBuVTc39WaPb8cUmmVARm5HA1s7GoWw=";
+          msbHash = "sha256-JDMbEQiNEBGEORIw4sPaOBLMBUD6HxIXaaLYtNNn5Xk=";
           libkrunfwHash = "sha256-WWORabdZFnqDYnRrBrjihdlBSHxplb0R6dnkarvY8ic=";
         };
       }
@@ -53,7 +53,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "microsandbox";
-    version = "0.8.1";
+    version = "0.8.4";
 
     passthru = {
       src = msb;
