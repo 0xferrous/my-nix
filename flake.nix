@@ -350,6 +350,7 @@
                 piDev
                 abwrap
                 activitywatch
+                "beancount-io"
                 pi-acp
                 takopi
                 tron-wallet-cli
