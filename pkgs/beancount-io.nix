@@ -49,11 +49,14 @@ pkgs.python3.pkgs.buildPythonApplication {
   inherit version;
   format = "pyproject";
 
-  # PyPI does not serve the legacy `mirror://pypi` source path for this
-  # project, so pin the hashed files.pythonhosted.org URL that the release
-  # actually published (nix-update rewrites both the URL and hash).
-  src = pkgs.fetchurl {
-    url = "https://files.pythonhosted.org/packages/14/14/4510aed31cbc532c85c23063e6d2add3df98a5259f05d4a50ddb05f4d90c/beancount_io-${version}.tar.gz";
+  # PyPI serves this project's sdist only under its normalized name, so the
+  # source fetch uses `beancount_io` while the package keeps the display name.
+  # Keeping the `mirror://pypi` form (instead of the hashed
+  # files.pythonhosted.org URL) is what lets nix-update resolve the release and
+  # rewrite both version and hash.
+  src = pkgs.fetchPypi {
+    pname = "beancount_io";
+    inherit version;
     hash = "sha256-3T5vg82BccHABmf0XWg9MvdpfgDjzxIuWVW1Hcx9Gfk=";
   };
 
@@ -87,7 +90,9 @@ pkgs.python3.pkgs.buildPythonApplication {
       --prefix PATH : ${lib.makeBinPath [ enginePython ]}
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--flake" ];
+  };
 
   meta = with lib; {
     description = "Beancount.io plain-text bookkeeping CLI (bea)";
