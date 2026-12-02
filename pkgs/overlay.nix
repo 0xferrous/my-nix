@@ -106,6 +106,9 @@ let
 in
 {
   activitywatch = activitywatchPackage;
+  # Plain-text bookkeeping CLI from beancount.io; the mobile app and web
+  # dashboard are not packaged, only the `bea` command.
+  "beancount-io" = final.callPackage ./beancount-io.nix { };
   herdr = inputs.llm-agents.packages.${targetSystem}.herdr;
   herdr-core = final.callPackage ./herdr-core.nix { };
   herdr-app = final.callPackage ./herdr-app.nix { inherit (final) herdr-core; };
