@@ -24,6 +24,7 @@ Current public building blocks include:
 - `homeManagerModules.direnv`: reusable Home Manager direnv module with configurable Poetry/devenv stdlib helpers
 - `homeManagerModules.termfilechooser`: reusable Home Manager module for `xdg-desktop-portal-termfilechooser`
 - `homeManagerModules.bb-app`: reusable Home Manager service for the BB server, with configurable package, bind host, and optional Tailscale URL discovery
+- `homeManagerModules.beancount-io`: reusable Home Manager module for a scheduled `bea` ledger run (oneshot user unit plus timer), with configurable package, ledger, subcommand, environment, and calendar
 - `homeConfigs.fr`: public `fr` Home Manager config intended to be imported from a private configuration
 - `nixosConfigs.fr`: public `fr` NixOS config intended to be imported from a private configuration
 
@@ -42,6 +43,7 @@ Root flake exports them separately:
 - `homeManagerModules.direnv` exports `modules/home/programs/direnv.nix`
 - `homeManagerModules.termfilechooser` exports `modules/home/termfilechooser.nix`
 - `homeManagerModules.bb-app` exports `modules/home/bb-app.nix`
+- `homeManagerModules.beancount-io` exports `modules/home/beancount-io.nix`
 - `nixosModules.k3sMicrovm` exports `modules/nixos/k3s-microvm.nix`
 - `homeConfigs.fr` exports `config/fr/home.nix`
 - `nixosConfigs.fr` exports `config/fr/nixos.nix`
