@@ -32,7 +32,7 @@
 
 let
   pname = "bb-source";
-  version = "0.50.1";
+  version = "0.51.0";
   pnpm = pnpm_9;
   electronArch = if stdenv.hostPlatform.system == "aarch64-linux" then "arm64" else "x64";
   tsrsPlatform = "linux-${electronArch}-gnu";
@@ -65,7 +65,7 @@ let
         owner = "get-bb";
         repo = "bb";
         rev = "desktop-v${version}";
-        hash = "sha256-ADfb1bIoIon1xR/a0CUj22BPqxJmK29ZvgNcfsTeKyo=";
+        hash = "sha256-DwIKmWc4CGEnWDqXrgmuQLfyNrsIIzd70vm5PlFsezQ=";
       }
     else
       sourceOverride;
@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     fetcherVersion = 3;
     hash =
       if pnpmDepsHashOverride == null then
-        "sha256-iAI5ztJBYOZoAjORa9r9hNDiObYERELl7t/oTC+QOZo="
+        "sha256-orVJ2vCvuEijD+B5I5ky132pi/YxswN8xmDMcqNKgsE="
       else
         pnpmDepsHashOverride;
   };
