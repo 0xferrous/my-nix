@@ -9,9 +9,9 @@
 # versioned `sidekick` URL in nixpkgs
 # (`pkgs/by-name/ch/chatgpt`); the apt pool is the Linux equivalent.
 {
-  version = "26.1120.50957";
+  version = "26.1201.41126";
   src = {
-    url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_amd64.deb";
-    hash = "sha256-6Ks435bWBw/V1FgqYGSQY3coJDu1Kentrhmz8KbmZNI=";
+    url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1201.41126_amd64.deb";
+    hash = "sha256-02rnMWlplgWDMsKwOWHBnnUuXDMBXUJbgGjCX4dpWqY=";
   };
 }
