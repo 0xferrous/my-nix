@@ -14,13 +14,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "obscura";
-  version = "0.2.7";
+  version = "0.2.8";
 
   src = fetchFromGitHub {
     owner = "h4ckf0r0day";
     repo = "obscura";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LEfvnGOP8XpIeJEqC9Jn9IeFYFP/j0mFRlzGPDWilBw=";
+    hash = "sha256-R75ihb5or8a9abic6fQm9slU4S/06swhenovS23iFH0=";
   };
 
   # The v8 crate's build script downloads librusty_v8.a at build time; the Nix
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # both via wreq/BoringSSL).
   buildFeatures = [ "render" ];
 
-  cargoHash = "sha256-FPCcSvECFeHRXzOUg1+Ou75W42IZ2C3osKcdINb7MwA=";
+  cargoHash = "sha256-HWKKZhBfX+8Zrucxh1Y7sp7UDgX2f6/rlC1vb9kyziY=";
 
   # Tests need the obstacle-course companion repo and network fixtures.
   doCheck = false;
