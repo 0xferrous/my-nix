@@ -8,9 +8,9 @@
 # upstream Nix build support, so the release deb is the authoritative binary
 # distribution channel.
 {
-  version = "2026.11.29";
+  version = "2026.12.4";
   src = {
-    url = "https://github.com/refactoringhq/tolaria/releases/download/v2026-11-29/Tolaria_2026.11.29_amd64.deb";
-    hash = "sha256-5cF0SJu7Yp2LnQjzdMXb+DD9X5xJochdE3ui+muhAL4=";
+    url = "https://github.com/refactoringhq/tolaria/releases/download/v2026-12-04/Tolaria_2026.12.4_amd64.deb";
+    hash = "sha256-6TVn4tacguU2cloqEq8WxrqjawTilbfvHzgSrSqFX4I=";
   };
 }
