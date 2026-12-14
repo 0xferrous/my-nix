@@ -18,7 +18,7 @@
 
 let
   pname = "bb";
-  version = "0.51.0";
+  version = "0.52.0";
   nodejs = nodejs_22;
   providerPath = lib.makeBinPath providerPkgs;
   packageRoot = "${patchedContents}/resources/app.asar.unpacked/node_modules/bb-app";
@@ -27,7 +27,7 @@ let
 
   src = fetchurl {
     url = "https://github.com/get-bb/bb/releases/download/desktop-v${version}/bb-${version}-x86_64.AppImage";
-    hash = "sha256-vVFHxer802rkDmon81AqPp7Z4zm/Cu0sLJljMvo3i60=";
+    hash = "sha256-CvXYAGek/2Z6WFiT3efPBKArYg7dcy4YbsSX15oGzIc=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
