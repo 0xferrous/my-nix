@@ -7,7 +7,7 @@
   stdenvNoCC,
 }:
 let
-  version = "19.4.8";
+  version = "19.6.1";
 in
 stdenvNoCC.mkDerivation {
   pname = "oh-my-pi";
@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation {
   # avoid rebuilding its TypeScript/Rust monorepo and vendoring both lockfiles.
   src = fetchurl {
     url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-x64";
-    hash = "sha256-sef27xYP+Nsnleo0CGpPFHkJuqfcV3UoRe3TpSdrhjE=";
+    hash = "sha256-zhhM7VrzhILSC+euXavoCA7xdeMMG+/nzWZniHvSVaM=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
