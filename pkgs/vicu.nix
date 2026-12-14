@@ -16,18 +16,18 @@
 
 let
   pname = "vicu";
-  version = "3.0.1";
+  version = "3.0.2";
   releaseBase = "https://github.com/rendyhd/Vicu/releases/download/v${version}";
 
   platform =
     {
       "x86_64-linux" = {
         asset = "x86_64";
-        hash = "sha256-2egyjxVfenCJwkS9gHOOZcNvPWVrrghp96qtGWvw6EE=";
+        hash = "sha256-FnV0zLcOSbODQuVW4YIVXoyLJSyPuJ7SLiTXSMFMTNU=";
       };
       "aarch64-linux" = {
         asset = "arm64";
-        hash = "sha256-oLQMEjCFftl5NVpq6VXVsW+rxs/66T9GJBkcFhGWYxw=";
+        hash = "sha256-ALXMT+HUi74FhDimdBagi7SRoQimfbYhj1Xv0BlPWDM=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "vicu is unsupported on ${stdenv.hostPlatform.system}");
