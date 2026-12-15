@@ -182,6 +182,9 @@ in
     rev = "387702e5b8d5034037a6a1ca7c41a727232e7cd4";
     hash = "sha256-4V6xBDlg01QWT2m1iT0OR4bSY37hfx1MOzxwN67VBJA=";
   };
+  kimochi = final.callPackage ./kimochi.nix {
+    rustOverlay = inputs.rust-overlay;
+  };
   kero = final.callPackage ./kero.nix {
     source = inputs.kero-src;
     go_1_27 =

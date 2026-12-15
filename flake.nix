@@ -377,6 +377,7 @@
                 hibi
                 lightpanda
                 kero
+                kimochi
                 framesh
                 tolaria
                 vicu
