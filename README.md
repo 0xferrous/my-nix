@@ -90,7 +90,7 @@ Packages provided by the overlay:
 | `herdr-app` | Herdr desktop app for terminals and coding agents (Linux x86_64 and aarch64), wrapped with its core service |
 | `herdr-core` | Herdr's persistent terminal/agent service and `hc` CLI (Linux x86_64 and aarch64) |
 | `hex` | Hex local voice dictation (Linux beta); reuses the upstream flake package and keeps it on this flake's nixpkgs so its glibc matches the host's Vulkan drivers (x86_64 Linux only) |
-| `sonora` | Sonora native music streaming client (Spotify, Apple Music, YouTube Music, Tidal, Deezer, Jellyfin, Plex, Subsonic, local files); reuses the upstream flake package |
+| `sonora` | Sonora native music streaming client for Spotify, Apple Music, YouTube Music, Tidal, Deezer, Jellyfin, Plex, Subsonic, and local files; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icons, and licenses |
 | `dev-essentials` | combined package exposing the shared development essentials on one `PATH` |
 | `executor` | Executor integration service and CLI, packaged from the upstream Linux release |
 | `git-hunk`, `jj-hunk` | non-interactive hunk staging for `git` and `jj` |
