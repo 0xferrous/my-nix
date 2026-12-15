@@ -116,7 +116,7 @@ Packages provided by the overlay:
 | `silverbullet-desktop` | SilverBullet Desktop, the closed-source Electron edition of the SilverBullet Markdown PKM app; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env (unfree: free for personal use and education, paid for work) |
 | `lightpanda` | Lightpanda headless browser for AI agents and automation (Zig + V8, CDP/WebDriver BiDi server, `fetch`/`serve`/`agent` modes); ships as a prebuilt upstream release binary pinned by version and per-arch hash, since upstream's Nix build compiles Zig 0.17 against a V8 archive |
 | `kero` | Kero terminal for coding agents, built from the pinned upstream release with libghostty-vt and Linux desktop integration |
-| `kimochi` | Kimochi on-screen OCR, pop-up dictionaries and text-hooker overlay for reading Japanese in games and visual novels (x86_64 and aarch64 Linux), reusing upstream's Nix package expression |
+| `kimochi` | Kimochi on-screen OCR, pop-up dictionaries and text-hooker overlay for reading Japanese in games and visual novels; wraps the official Linux `.deb` release (x86_64 + arm64), which bundles the frontend, OCR runtimes and Windows hook helpers |
 | `framesh` | Frame Ethereum wallet desktop app, packaged from its pinned Linux AppImage because nixpkgs removed it as unmaintained |
 | `hints` | click, scroll, and drag with your keyboard |
 | `opensrc` | fetch and cache source code for packages and repos |
