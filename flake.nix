@@ -153,14 +153,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # Sonora music player. Upstream ships the Rust package expression and
-    # binary cache; pin a release tag and follow this flake's nixpkgs and shared
-    # rust-overlay. Bump with `nix flake update sonora` after a release tag.
-    sonora = {
-      url = "github:sonorahq/sonora/v0.53.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "nixpkgs";

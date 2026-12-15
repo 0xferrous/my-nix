@@ -112,9 +112,7 @@ in
   herdr = inputs.llm-agents.packages.${targetSystem}.herdr;
   herdr-core = final.callPackage ./herdr-core.nix { };
   herdr-app = final.callPackage ./herdr-app.nix { inherit (final) herdr-core; };
-  # Sonora music player: upstream maintains the Rust package expression and
-  # binary cache, so reuse it instead of copying it here.
-  sonora = inputs.sonora.packages.${targetSystem}.default;
+  sonora = final.callPackage ./sonora.nix { };
 
   # Hex local voice dictation: upstream maintains the Rust package expression,
   # so reuse it instead of copying it here. Upstream packages x86_64-linux only.
