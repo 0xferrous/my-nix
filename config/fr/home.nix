@@ -100,7 +100,7 @@ in
       xdg-desktop-portal-gnome
     ];
     # This Home Manager selector shadows the system niri-portals.conf, so
-    # retain the ScreenCast/Screenshot mappings here as well.
+    # retain the GlobalShortcuts/ScreenCast/Screenshot mappings here as well.
     xdg.portal.config.niri = {
       default = [
         "gnome"
@@ -108,6 +108,7 @@ in
       ];
       "org.freedesktop.impl.portal.Access" = [ "gtk" ];
       "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+      "org.freedesktop.impl.portal.GlobalShortcuts" = [ "gnome" ];
       "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
       "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
       "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
