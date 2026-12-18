@@ -52,6 +52,9 @@ in
       );
       defaultPortal = lib.mkDefault "gtk";
       interfaceOverrides = lib.mkDefault {
+        # niri implements the org.gnome.Shell accelerator methods that
+        # xdg-desktop-portal-gnome's GlobalShortcuts backend uses.
+        "org.freedesktop.impl.portal.GlobalShortcuts" = "gnome";
         "org.freedesktop.impl.portal.ScreenCast" = "gnome";
         "org.freedesktop.impl.portal.Screenshot" = "gnome";
       };
@@ -179,6 +182,10 @@ in
       # systemd-ssh-proxy lives under lib/systemd, not bin; expose it on PATH
       # for Ash's generated SSH config ProxyCommand lookup.
       systemdSshProxy
+      # Provides org.gnome.Settings.GlobalShortcutsProvider, which
+      # xdg-desktop-portal-gnome's GlobalShortcuts backend requires to bind
+      # shortcuts on niri.
+      pkgs.gnome-control-center
     ];
 
     users.users = lib.mkIf (cfg.user != "") {
