@@ -14,17 +14,17 @@
 
 let
   pname = "hibi";
-  version = "0.3.0";
+  version = "0.4.1";
 
   platform =
     {
       "x86_64-linux" = {
         asset = "x64";
-        hash = "sha256-WibfigaI1cLB7+3sWQ3nyMqP2x08wNMmuvGK0cC/z0g=";
+        hash = "sha256-pzX5/ftwM1lPdHOZqd1eSRG8D8Gl7oPblguV/gNK0ME=";
       };
       "aarch64-linux" = {
         asset = "arm64";
-        hash = "sha256-RCaPcb6wnvD8/2O5Cy+VNlA694g3CIZfthFMt67oiIM=";
+        hash = "sha256-EWdmAhAbpiBEx6UjNZQQ7Qp3MzA+/ZlwQtqdHXRKmJs=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "hibi is unsupported on ${stdenv.hostPlatform.system}");
