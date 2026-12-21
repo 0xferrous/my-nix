@@ -26,11 +26,11 @@ stdenv.mkDerivation (
       {
         "x86_64-linux" = {
           asset = "x86_64-linux";
-          hash = "sha256-U5QXsIcwcFbzKRsHkr/E5QvsPLQIQVsfvJr4rWbViwY=";
+          hash = "sha256-crLQK53t29Fo6a717ldjb9AWWFQT0m9tWEbUiUQ0PoI=";
         };
         "aarch64-linux" = {
           asset = "aarch64-linux";
-          hash = "sha256-r2wKIIq8ZEILnTKOftpc9dqORtYYYqdKQ1iyNohZprU=";
+          hash = "sha256-PkgyTynoiU43eU8y1habj1ppu77aR0Q4n4UR8M5sEmA=";
         };
       }
       .${stdenv.hostPlatform.system}
@@ -52,7 +52,7 @@ stdenv.mkDerivation (
   in
   {
     inherit pname;
-    version = "1.0.9";
+    version = "1.0.10";
     inherit src;
 
     nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
