@@ -57,6 +57,7 @@ in
     ./home/noctalia.nix
     ./home/helix.nix
     ./home/herdr-app.nix
+    ../../modules/home/programs/herdr-core.nix
     ./home/hunk.nix
     ./home/jujutsu.nix
     ./home/kitty.nix
