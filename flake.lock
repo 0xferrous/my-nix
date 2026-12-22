@@ -648,11 +648,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795446590,
-        "narHash": "sha256-r5RpoYZOwd5y+LwcveGzMNNuapXIK6dSOqb9tXOD4KA=",
+        "lastModified": 1797639871,
+        "narHash": "sha256-8vOma/HVzi8mRvEIDxeAXYA4htcblkP/upiNOb0FeYQ=",
         "owner": "amaanq",
         "repo": "helium-flake",
-        "rev": "b13d85a06c1c4c189504cc9da87790541d096698",
+        "rev": "70ed328de3feb2c209d638150d77ede1f112e322",
         "type": "github"
       },
       "original": {
