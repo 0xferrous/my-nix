@@ -87,26 +87,26 @@ Packages provided by the overlay:
 | `activitywatch` | desktop time tracking with activity and window watchers, built from upstream v0.14.1 |
 | `beancount-io` | Beancount.io `bea` CLI for plain-text double-entry bookkeeping, built from the upstream PyPI sdist and wrapped with a pinned engine interpreter so it never provisions its own venv (only the CLI is packaged, not the mobile app or web dashboard) |
 | `herdr` | agent multiplexer that lives in your terminal |
-| `herdr-app` | Herdr desktop app for terminals and coding agents (Linux x86_64 and aarch64), wrapped with its core service |
-| `herdr-core` | Herdr's persistent terminal/agent service and `hc` CLI (Linux x86_64 and aarch64) |
+| `herdr-app` | Herdr desktop app for terminals and coding agents; reuses the `llm-agents.nix` package |
+| `herdr-core` | Herdr's persistent terminal/agent service and `hc` CLI; reuses the `llm-agents.nix` package |
 | `hex` | Hex local voice dictation (Linux beta); reuses the upstream flake package and keeps it on this flake's nixpkgs so its glibc matches the host's Vulkan drivers (x86_64 Linux only) |
 | `sonora` | Sonora native music streaming client for Spotify, Apple Music, YouTube Music, Tidal, Deezer, Jellyfin, Plex, Subsonic, and local files; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icons, and licenses |
 | `dev-essentials` | combined package exposing the shared development essentials on one `PATH` |
-| `executor` | Executor integration service and CLI, packaged from the upstream Linux release |
+| `executor` | Executor integration service and CLI; reuses the `llm-agents.nix` package |
 | `git-hunk`, `jj-hunk` | non-interactive hunk staging for `git` and `jj` |
 | `takopi` | Telegram bridge for Codex, Claude Code, and other agent CLIs |
 | `tron-wallet-cli` | agent-first TRON command-line wallet (TypeScript), built from source |
 | `tron-wallet-cli-java` | original interactive TRON wallet REPL (Java, Gradle fat jar) |
 | `terminal-control` | control, inspect, test, and capture real terminal applications for agents and TUI review |
-| `iroh-ssh` | SSH to machines behind NATs and firewalls using Iroh, without port forwarding or VPN setup |
+
 | `ssh-tmp` | SSH with an ephemeral Ed25519 identity, empty configuration, and no agent identities |
-| `oh-my-pi` | AI coding agent for the terminal |
+
 | `microsandbox` / `msb` | Prebuilt microsandbox CLI and libkrunfw runtime from the upstream GitHub release (Linux x86_64 and aarch64) |
 | `llama-cpp-prism-rocm`, `llama-cpp-prism-vulkan` | PrismML's ROCm/HIP- and Vulkan-enabled llama.cpp fork for Ternary Bonsai GGUF models |
-| `ironclaw` | secure personal AI assistant |
+| `ironclaw` | secure personal AI assistant; reuses the `llm-agents.nix` package |
 | `iron-proxy` | MITM egress proxy with DNS server, secret injection, and audit logging |
 | `obscura` | headless browser engine in Rust: V8, real DOM, CDP, stealth |
-| `codex-desktop` | ChatGPT/Codex Linux desktop app (preview): closed-source Electron bundle of the Apache-2.0 `codex` CLI; ships as `.deb` from OpenAI's apt repository (versioned pool URL, pinned via `pkgs/codex-desktop-source.nix`), unpacked and patched here (unfree, `--no-sandbox`, Wayland-aware wrapper with X11 fallback) |
+| `rofi-pass-wayland` | Wayland build of rofi-pass for the pass password-store workflow; kept locally because nixpkgs removed rofi-pass as unmaintained upstream |
 | `bb` | bb desktop package with `bb-desktop`, `bb`, and `bb-app` entrypoints; runs the published Linux AppImage through Nix with deterministic Codex/Pi provider paths and Electron-compatible server runtime |
 | `bb-connect` | CLI wrapper for launching bb against a remote server with an isolated named profile (`bb-connect --profile NAME URL`) |
 | `bb-android-x86_64` / `bb-android-arm64-v8a` | bb Android APK built for x86_64 Waydroid or ARM64 phones; `bb-android` aliases the x86_64 build |
@@ -119,9 +119,7 @@ Packages provided by the overlay:
 | `kimochi` | Kimochi on-screen OCR, pop-up dictionaries and text-hooker overlay for reading Japanese in games and visual novels; wraps the official Linux `.deb` release (x86_64 + arm64), which bundles the frontend, OCR runtimes and Windows hook helpers |
 | `framesh` | Frame Ethereum wallet desktop app, packaged from its pinned Linux AppImage because nixpkgs removed it as unmaintained |
 | `hints` | click, scroll, and drag with your keyboard |
-| `opensrc` | fetch and cache source code for packages and repos |
 | `flake-utils` | synchronize selected flake input locks across local flakes with `sync` and `intersection` subcommands; use `sync --update` to refresh the canonical flake first |
-| `gruvbox-gtk-theme` | GTK 3/4 and icon theme based on the Gruvbox color palette, packaged without the obsolete GTK 2 Murrine dependency |
 | `google-authenticator-transfer-decode` | decode Google Authenticator transfer QR payloads to standard `otpauth` URIs |
 | `fr-frame-summon` | summon the Frame extension via local JSON-RPC WebSocket |
 | `fr-kbd-backlight` | Nushell helper for managing keyboard backlight brightness |
@@ -135,7 +133,9 @@ Packages provided by the overlay:
 
 `packages.<system>.*` exposes all of the above except the overlay-only entries `herdr`, `ashWrappers`, `hints`, `plannotator-pi-extension`, and `frsNvimPackage`.
 
-The overlay also **overrides** one nixpkgs package: `niri` comes from the upstream [`niri-wm/niri`](https://github.com/niri-wm/niri) flake input rather than nixpkgs' release package, so `programs.niri.package` carries compositor fixes that have not reached a nixpkgs bump yet. Upstream builds from source (version reported as `niri <release> (<short rev>)`) and publishes no binary cache, so every `nix flake update niri` costs a full Rust rebuild — comment the entry out in [`pkgs/overlay.nix`](./pkgs/overlay.nix) to fall back to `pkgs.niri`, which substitutes from `cache.nixos.org`.
+The overlay also **overrides** nixpkgs packages: `niri` comes from the upstream [`niri-wm/niri`](https://github.com/niri-wm/niri) flake input rather than nixpkgs' release package, so `programs.niri.package` carries compositor fixes that have not reached a nixpkgs bump yet. Upstream builds from source (version reported as `niri <release> (<short rev>)`) and publishes no binary cache, so every `nix flake update niri` costs a full Rust rebuild — comment the entry out in [`pkgs/overlay.nix`](./pkgs/overlay.nix) to fall back to `pkgs.niri`, which substitutes from `cache.nixos.org`. `pnpm_9` restores the EOL pnpm 9 release removed from nixpkgs because the pinned bb desktop/mobile sources still require its lockfile format.
+
+`herdr`, `herdr-app`, `herdr-core`, `executor`, `ironclaw`, and `pi-acp` now reuse the corresponding `llm-agents.nix` packages. `opensrc`, `iroh-ssh`, and `gruvbox-gtk-theme` are consumed directly from nixpkgs, while `oh-my-pi` is available from nixpkgs as `omp` and `codex-desktop` is available upstream as `chatgpt`.
 
 Packages that track an upstream release expose `passthru.updateScript`. Refresh one from the repo root with `just update-package <name>` (equivalently `nix-update --flake --use-update-script <name>`; the scripts include `--flake` because released nix-update versions do not yet pass flake mode through to the script). The [`update packages`](./.github/workflows/update-packages.yml) workflow runs every updatable package weekly and builds each bumped package before it lands: a bump that builds is pushed straight to `main`, and a failing build is handed to an agent that repairs the expression and rebuilds. Only a bump that cannot land directly becomes a pull request on the stable `update/<name>` branch — one the agent could not repair (a draft `[needs-human]` PR instead of a failing run), or one whose push was rejected — and a newer release updates that existing PR rather than opening another one. When a bump does not build, [`build-or-autofix.sh`](./.github/scripts/build-or-autofix.sh) hands the build log to `opencode` to repair the package expression and rebuilds, see [the CI notes](./docs/repository-structure.md#self-healing-package-updates). The [`package builds`](./.github/workflows/package-builds.yml) workflow builds the packages a pull request changes, so those PRs carry their own build check; update pull requests get that check from a `workflow_dispatch` the update workflow raises, because GitHub otherwise holds checks on `GITHUB_TOKEN`-created pull requests for manual approval. Multi-architecture packages list their aarch64 packages under `legacyPackages.aarch64-linux`; their update scripts use [`pkgs/update-arch-hash.sh`](./pkgs/update-arch-hash.sh) to refresh the non-host hashes without building on the other architecture.
 

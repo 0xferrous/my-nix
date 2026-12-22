@@ -112,18 +112,19 @@ in
     ]
     # The patched libgit2 is needed by the Ash workspace VM, but applying it
     # globally to container-style targets forces Nix itself and its test suite
-    # to rebuild.
+    # to rebuild. Patch the current nixpkgs release instead of replacing its
+    # source with the older 1.9.0 fork, which breaks libgit2-sys version checks.
     ++ lib.optional (!config.boot.isContainer) (
       _final: prev: {
-        libgit2 = prev.libgit2.overrideAttrs {
-          src = myNixInputs.libgit2-patched;
-        };
+        libgit2 = prev.libgit2.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ../../pkgs/libgit2-read-only-mmap-private.patch ];
+        });
       }
     );
 
-    # Allow only the unfree ChatGPT/Codex desktop app (codex-desktop); the rest
-    # of the agent VM stays on free software.
-    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "codex-desktop";
+    # Allow only the unfree ChatGPT/Codex desktop app; the rest of the agent VM
+    # stays on free software.
+    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "chatgpt";
     nixpkgs.config.permittedInsecurePackages = [
       "gradle-7.6.6"
       "pnpm-9.15.9"
@@ -188,7 +189,7 @@ in
         home-manager
         nvimPackage
       ]
-      ++ lib.optional includeCodexDesktop codex-desktop
+      ++ lib.optional includeCodexDesktop AIPackages.chatgpt
       ++ lib.optional (system == "x86_64-linux") pkgs.ironclaw
       ++ lib.optional cloudflaredCfg.enable pkgs.cloudflared;
 
@@ -218,7 +219,7 @@ in
       configFile = "/persist/etc/caddy/Caddyfile";
     };
     systemd.services.caddy.unitConfig.ConditionPathExists = "/persist/etc/caddy/Caddyfile";
-    services.journald.storage = "persistent";
+    services.journald.settings.Journal.Storage = "persistent";
 
     # Upstream services.cloudflared only supports locally-managed tunnels
     # (tunnel UUID + credentials file + declarative ingress). The agent VM is

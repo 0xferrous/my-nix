@@ -13,7 +13,7 @@ in
 {
   imports = [
     ../../modules/nixos/ash-vm-mdns.nix
-    myNixInputs.ash-stable.nixosModules.ashGuest
+    ../../modules/nixos/ash-guest.nix
   ];
 
   virtualisation.ash-guest = {

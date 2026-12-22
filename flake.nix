@@ -17,7 +17,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     ash = {
       url = "github:0xferrous/ash";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,18 +38,6 @@
       url = "github:NousResearch/hermes-agent";
       # Hermes' Nix build requires its newer nixpkgs pin; following this flake's
       # older pin breaks patchelf's upstream patch during the Hermes build.
-    };
-    # OpenCode source flake; exposes the `opencode-desktop` Electron app built
-    # from source (see ./nix/desktop.nix upstream). Pinned to a release tag so
-    # desktop builds are reproducible; follows this flake's nixpkgs so the
-    # electron_41/bun pins resolve here.
-    opencode = {
-      url = "github:anomalyco/opencode/v1.18.26";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    libgit2-patched = {
-      url = "github:0xferrous/libgit2?ref=fix/read-only-mmap-private";
-      flake = false;
     };
     vicinae = {
       url = "github:vicinaehq/vicinae";
@@ -121,10 +109,10 @@
     # Noctalia shell for the fr desktop configuration.
     # Deliberately NOT following this flake's nixpkgs: Noctalia pins a
     # nixpkgs tarball and publishes Cachix binaries against it, so following
-    # would force a local Qt/C++ rebuild of the shell. Track the `cachix`
-    # branch (latest commit with prebuilt binaries) for guaranteed cache hits.
+    # would force a local Qt/C++ rebuild of the shell. Pinned to the latest
+    # release tag; bump the tag and run `nix flake update noctalia`.
     noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
+      url = "github:noctalia-dev/noctalia/v5.8.0";
     };
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
@@ -223,7 +211,6 @@
         allowUnfreePredicate =
           pkg:
           builtins.elem (pkg.pname or "") [
-            "codex-desktop"
             "silverbullet-desktop"
             "android-sdk-build-tools"
             "android-sdk-cmdline-tools"
@@ -343,8 +330,6 @@
                 sonora
                 jj-hunk
                 google-authenticator-transfer-decode
-                oh-my-pi
-                opensrc
                 nash
                 obscura
                 pi
@@ -357,13 +342,10 @@
                 tron-wallet-cli
                 tron-wallet-cli-java
                 terminal-control
-                iroh-ssh
                 ssh-tmp
                 flake-utils
-                gruvbox-gtk-theme
                 llama-cpp-prism-rocm
                 llama-cpp-prism-vulkan
-                codex-desktop
                 bb
                 bb-connect
                 hibi
@@ -379,7 +361,7 @@
               "bb-android" = pkgs."bb-android";
               "bb-android-x86_64" = pkgs."bb-android-x86_64";
               "bb-android-arm64-v8a" = pkgs."bb-android-arm64-v8a";
-              opencode-desktop = inputs.opencode.packages.${system}.opencode-desktop;
+              opencode-desktop = inputs.llm-agents.packages.${system}.opencode-desktop;
               "install-bin" = pkgs."install-bin";
               iron-proxy = pkgs.iron-proxy;
             };

@@ -289,7 +289,7 @@ in
           # which stay on). eDP-1 inherits this; its override below only
           # carries small-screen budgeting (font scale, lanes).
           capsule = true;
-          capsule_border = "outline";
+          capsule_border = "outline_variant";
           margin_ends = 0;
           margin_edge = 0;
           radius = 0;
@@ -312,7 +312,7 @@ in
                 "bluetooth"
                 "volume"
               ];
-              border = "outline";
+              border = "outline_variant";
             }
           ];
           start = mainBarStart;
@@ -321,13 +321,10 @@ in
         };
 
         bar.bottom = {
-        };
-
-        bar.bottom = {
           position = "bottom";
           font_scale = 1.1;
           capsule = true;
-          capsule_border = "outline";
+          capsule_border = "outline_variant";
           margin_ends = 0;
           margin_edge = 0;
           radius = 0;

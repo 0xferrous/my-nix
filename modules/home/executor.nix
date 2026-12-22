@@ -7,7 +7,6 @@
 
 let
   cfg = config.services.executor;
-  executorPackage = pkgs.callPackage ../../pkgs/executor.nix { };
 in
 {
   options.services.executor = {
@@ -15,8 +14,8 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = executorPackage;
-      defaultText = lib.literalExpression "pkgs.callPackage ../../pkgs/executor.nix { }";
+      default = pkgs.executor;
+      defaultText = lib.literalExpression "pkgs.executor";
       description = "Executor package to run.";
     };
 

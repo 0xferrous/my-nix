@@ -97,4 +97,4 @@ in
   AIPackages.prime-agent
 ])
 ++ pkgs.lib.optional includeAbwrap pkgs.abwrap
-++ pkgs.lib.optional includeOhMyPi pkgs.oh-my-pi
+++ pkgs.lib.optional includeOhMyPi pkgs.omp

@@ -269,9 +269,11 @@ in
     };
 
     services.logind = lib.mkIf cfg.logind.enable {
-      lidSwitch = lib.mkDefault cfg.logind.lidSwitch;
-      lidSwitchExternalPower = lib.mkDefault cfg.logind.lidSwitchExternalPower;
-      lidSwitchDocked = lib.mkDefault cfg.logind.lidSwitchDocked;
+      settings.Login = {
+        HandleLidSwitch = lib.mkDefault cfg.logind.lidSwitch;
+        HandleLidSwitchExternalPower = lib.mkDefault cfg.logind.lidSwitchExternalPower;
+        HandleLidSwitchDocked = lib.mkDefault cfg.logind.lidSwitchDocked;
+      };
     };
 
     environment.systemPackages = lib.mkIf cfg.packages.enable (
