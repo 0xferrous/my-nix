@@ -30,5 +30,6 @@
     ./nix.nix
     ./ssh.nix
     ./waydroid.nix
+    ./vikunja.nix
   ];
 }
