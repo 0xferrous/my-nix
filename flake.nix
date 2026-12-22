@@ -341,6 +341,7 @@
                 takopi
                 tron-wallet-cli
                 tron-wallet-cli-java
+                tern
                 terminal-control
                 ssh-tmp
                 flake-utils
@@ -349,12 +350,14 @@
                 bb
                 bb-connect
                 hibi
+                quiet-md
                 lightpanda
                 kero
                 kimochi
                 framesh
                 tolaria
                 vicu
+                vicu-mobile
                 silverbullet-desktop
                 ;
               "bb-source" = pkgs.bbSource;
