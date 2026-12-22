@@ -72,7 +72,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       runHook postInstall
     '';
 
-    outputHash = "sha256-Qm0h7+f1uepI9thCqPC84EE+sQbkHRyDF+h24u4v9Fc=";
+    outputHash = "sha256-eW3YNSYhppSq2RC8j2zdzAspYg9IMhNOPHkrYPcNaNY=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };

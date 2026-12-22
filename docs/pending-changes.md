@@ -4,6 +4,14 @@ Rolling log of experiments, partial attempts, blocked work, and upcoming changes
 
 ## In progress / queued
 
+- [ ] NixOS 26.11 cleanup follow-ups:
+  - Remove `modules/nixos/ash-guest.nix` eval-time patch once Ash drops
+    `boot.initrd.systemd.enable = true` from `ash-guest-store.nix`.
+  - Remove local `pkgs/pnpm_9.nix` and its `pnpm-9.15.9` insecure-package
+    allowance once the pinned bb source/mobile versions move off pnpm 9.
+  - Replace local `pkgs/rofi-pass-wayland.nix` if a maintained fork or
+    replacement is packaged upstream.
+
 - [ ] ThinkPad AMD false power-key wake/suspend loop:
   - Current live kernel reports `soc_button_array.use_low_level_irq = N`.
     `ACPI0011:00/gpio-keys` has `KEY_POWER` and wake enabled, with repeated

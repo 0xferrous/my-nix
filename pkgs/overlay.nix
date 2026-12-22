@@ -57,7 +57,7 @@ let
     };
   });
   activitywatchPackage =
-    final.callPackage (inputs.nixpkgs + "/pkgs/applications/office/activitywatch/wrapper.nix")
+    final.callPackage (inputs.nixpkgs + "/pkgs/by-name/ac/activitywatch/package.nix")
       {
         aw-server-rust = activitywatchServer;
         aw-qt = activitywatchBase.aw-qt;
@@ -106,12 +106,13 @@ let
 in
 {
   activitywatch = activitywatchPackage;
+  pnpm_9 = final.callPackage ./pnpm_9.nix { };
   # Plain-text bookkeeping CLI from beancount.io; the mobile app and web
   # dashboard are not packaged, only the `bea` command.
   "beancount-io" = final.callPackage ./beancount-io.nix { };
   herdr = inputs.llm-agents.packages.${targetSystem}.herdr;
-  herdr-core = final.callPackage ./herdr-core.nix { };
-  herdr-app = final.callPackage ./herdr-app.nix { inherit (final) herdr-core; };
+  herdr-core = inputs.llm-agents.packages.${targetSystem}.herdr-core;
+  herdr-app = inputs.llm-agents.packages.${targetSystem}.herdr-app;
   sonora = final.callPackage ./sonora.nix { };
 
   # Hex local voice dictation: upstream maintains the Rust package expression,
@@ -133,14 +134,11 @@ in
   fr-kbd-backlight = final.callPackage ./keyboard-backlight.nix { };
   waydroid-size = final.callPackage ./waydroid-size.nix { };
   git-hunk = final.callPackage ./git-hunk.nix { };
-  ironclaw = final.callPackage ./ironclaw.nix { };
+  ironclaw = inputs.llm-agents.packages.${targetSystem}.ironclaw;
   iron-proxy = final.callPackage ./iron-proxy.nix { };
   ssh-tmp = final.callPackage ./ssh-tmp.nix { };
   jj-hunk = final.callPackage ./jj-hunk.nix { };
-  # ChatGPT/Codex Linux desktop app (preview). Not in nixpkgs: the upstream
-  # `chatgpt` package is macOS-only and OpenAI publishes the Linux builds only
-  # as .deb/.rpm under a moving `latest/` URL (see codex-desktop.nix).
-  codex-desktop = final.callPackage ./codex-desktop.nix { };
+  rofi-pass-wayland = final.callPackage ./rofi-pass-wayland.nix { };
   bb = final.callPackage ./bb/appimage.nix {
     codex = inputs.llm-agents.packages.${targetSystem}.codex;
     pi = final.pi;
@@ -152,7 +150,10 @@ in
   # native-module closure can use the target's binary cache.
   bbSource = final.callPackage ./bb/source.nix {
     codex = inputs.llm-agents.packages.${targetSystem}.codex;
-    electron = final.electron_41;
+    # BB 0.50.1 pins better-sqlite3 12.11.1, which does not compile
+    # against the Electron 45 V8 headers. Electron 43 is a non-insecure
+    # compatible target in this nixpkgs revision.
+    electron = final.electron_43;
     pi = final.pi;
   };
   "bb-android-x86_64" = final.callPackage ./bb/android.nix {
@@ -193,26 +194,16 @@ in
   dev-essentials = final.callPackage ./dev-essentials.nix {
     AIPackages = inputs.llm-agents.packages.${targetSystem};
   };
-  executor = final.callPackage ./executor.nix { };
+  executor = inputs.llm-agents.packages.${targetSystem}.executor;
   obscura = final.callPackage ./obscura/package.nix { };
   nash = final.callPackage ./nash.nix { };
   google-authenticator-transfer-decode =
     final.callPackage ./google-authenticator-transfer-decode.nix
       { };
-  opensrc = final.callPackage ./opensrc.nix { };
-  oh-my-pi =
-    if targetSystem == "x86_64-linux" then
-      final.callPackage ./oh-my-pi.nix { }
-    else
-      final.writeShellScriptBin "omp" ''
-        echo "oh-my-pi is unavailable on ${targetSystem}" >&2
-        exit 1
-      '';
   takopi = final.callPackage ./takopi.nix { };
   tron-wallet-cli = final.callPackage ./tron-wallet-cli { };
   tron-wallet-cli-java = final.callPackage ./tron-wallet-cli/java.nix { };
   terminal-control = final.callPackage ./terminal-control.nix { };
-  iroh-ssh = final.callPackage ./iroh-ssh.nix { };
   hints = final.callPackage ./hints.nix {
     source = inputs.hints;
     atspi2Core = final."at-spi2-core";
@@ -220,7 +211,6 @@ in
   };
   "install-bin" = final.callPackage ./install-bin.nix { };
   flake-utils = final.callPackage ./flake-utils.nix { };
-  gruvbox-gtk-theme = final.callPackage ./gruvbox-gtk-theme.nix { };
   plannotator-pi-extension = final.callPackage ./plannotator-pi-extension.nix { };
   # Select packages from the platform being evaluated.
   pi = final.callPackage ./pi.nix {
@@ -243,7 +233,7 @@ in
     codex = inputs.llm-agents.packages.${targetSystem}.codex;
     opencode = inputs.llm-agents.packages.${targetSystem}.opencode;
   };
-  pi-acp = final.callPackage ./pi-acp.nix { };
+  pi-acp = inputs.llm-agents.packages.${targetSystem}.pi-acp;
   # Use llm-agents.nix's pinned nixpkgs for zoxide: the corresponding
   # aarch64-linux and x86_64-linux outputs are available from cache.nixos.org,
   # while this flake's newer nixpkgs pin is not.

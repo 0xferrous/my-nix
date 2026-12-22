@@ -17,12 +17,16 @@ in
 
     services.avahi = {
       enable = true;
-      ipv4 = true;
-      ipv6 = false;
       openFirewall = false;
-      publish = {
-        enable = true;
-        addresses = true;
+      settings = {
+        server = {
+          use-ipv4 = true;
+          use-ipv6 = false;
+        };
+        publish = {
+          disable-publishing = false;
+          publish-addresses = true;
+        };
       };
     };
 

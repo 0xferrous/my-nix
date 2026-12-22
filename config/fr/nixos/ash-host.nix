@@ -1,6 +1,7 @@
 { ... }:
 {
   # Root-managed Ash virtiofsd services must traverse bindfs staging mounts.
+  programs.fuse.enable = true;
   programs.fuse.userAllowOther = true;
 
   # Ash/QEMU stress large VirtIO-FS file sets from both foreground shells and

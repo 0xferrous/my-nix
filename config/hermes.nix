@@ -18,7 +18,7 @@ in
 {
   imports = [
     (myNixInputs.nixpkgs + "/nixos/modules/profiles/minimal.nix")
-    myNixInputs.ash-stable.nixosModules.ashGuest
+    ../modules/nixos/ash-guest.nix
     myNixInputs.hermes-agent.nixosModules.default
     myNixInputs.impermanence.nixosModules.impermanence
   ];

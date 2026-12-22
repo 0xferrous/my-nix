@@ -19,21 +19,11 @@ update-package package:
   nix shell --inputs-from . nixpkgs#nix-update -c \
     nix-update --flake --use-update-script {{quote(package)}}
 
-# Refresh the codex-desktop pin (version + SRI hash) from OpenAI's moving
-# `latest/` URL.
-update-codex-desktop:
-  ./pkgs/codex-desktop-update.sh
-
 # Refresh the silverbullet-desktop pin (version + both AppImage hashes) from
 # the SilverBullet desktop download page. Called directly rather than through
 # `update-package`, which would build the whole FHS dev-shell closure first.
 update-silverbullet-desktop:
   ./pkgs/silverbullet-desktop-update.sh
-
-# Build codex-desktop, refreshing the pin and retrying only when the pinned
-# hash went stale (the `latest/` URL moves as OpenAI ships).
-build-codex-desktop:
-  nix build .#codex-desktop || { ./pkgs/codex-desktop-update.sh && nix build .#codex-desktop; }
 
 # Build bb-source from a local Git checkout and branch without changing the
 # checkout's working tree or the flake's pinned upstream source.
@@ -65,10 +55,9 @@ build-bb-source repo branch:
   fi
   run_build "$deps_hash"
 
-# Run the ChatGPT/Codex desktop app, same stale-hash self-healing as
-# build-codex-desktop.
+# Run the upstream ChatGPT/Codex desktop app from nixpkgs.
 run-codex-desktop:
-  nix run .#codex-desktop || { ./pkgs/codex-desktop-update.sh && nix run .#codex-desktop; }
+  NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#chatgpt
 
 switch-agent-nixos:
   nh -e sudo os switch . --hostname agent

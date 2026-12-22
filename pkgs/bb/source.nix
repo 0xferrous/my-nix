@@ -53,7 +53,7 @@ let
     "--config.supportedArchitectures.cpu=${electronArch}"
     "--config.supportedArchitectures.libc=glibc"
   ];
-  # electron_41 is the wrapped Electron package; .dist/.headers/.version pass
+  # electron is the wrapped Electron package; .dist/.headers/.version pass
   # through to the unwrapped runtime that electron-builder should package.
   electronDist = electron.dist;
   electronVersion = electron.version;
