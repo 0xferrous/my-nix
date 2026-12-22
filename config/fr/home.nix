@@ -146,7 +146,7 @@ in
     home.sessionPath = [ "${config.home.homeDirectory}/bin" ];
 
     programs.nushell = {
-      package = lib.mkDefault config.multiverse.pinned.nushell;
+      package = lib.mkDefault pkgs.nushell;
       extraEnv = ''
         let paths_to_add = [
           $"($env.HOME)/dev/fr/open-source/virtle/result/bin"
@@ -168,10 +168,7 @@ in
       ];
     };
 
-    multiverse = {
-      enable = true;
-      pins.nushell = lib.mkDefault "0.115.1";
-    };
+    multiverse.enable = true;
 
     services.executor.enable = true;
 
