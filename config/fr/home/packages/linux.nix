@@ -87,6 +87,7 @@ with pkgs;
   fractal
   herdr-app
   herdr-core
+  silverbullet-desktop
 
   # FUSE
   google-drive-ocamlfuse

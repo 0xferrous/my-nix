@@ -116,6 +116,16 @@ in
       "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
     };
 
+    # The FR package set includes binary packages with unfree licenses. Keep
+    # this as a default so a consuming private config can extend or replace it.
+    nixpkgs.config.allowUnfreePredicate = lib.mkDefault (
+      pkg:
+      builtins.elem (lib.getName pkg) [
+        "google-chrome"
+        "silverbullet-desktop"
+      ]
+    );
+
     nixpkgs.overlays = [
       (import ../../pkgs/overlay.nix {
         inputs = myNixInputs;
