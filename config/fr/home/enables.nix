@@ -5,7 +5,7 @@
   ...
 }:
 let
-  vicinaePackage = myNixInputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  vicinaePackage = pkgs.vicinae;
 in
 {
   programs = {
