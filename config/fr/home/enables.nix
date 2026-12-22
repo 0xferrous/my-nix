@@ -20,7 +20,7 @@ in
     fish.enable = true;
     fzf = {
       enable = true;
-      # Patched alongside Carapace in misc.nix for Nushell 0.115 compatibility.
+      # Nushell integration is assembled in misc.nix alongside Carapace.
       enableNushellIntegration = false;
     };
     noti.enable = true;
