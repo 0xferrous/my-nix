@@ -276,6 +276,18 @@ in
   });
 
   microsandbox = final.callPackage ./microsandbox.nix { };
+  # Vicinae uses gcc15Stdenv, while its bundled Numen input otherwise builds
+  # with the default GCC. Rebuild Numen with the same stdenv to avoid a
+  # libstdc++ std::format ABI mismatch at the Vicinae link step.
+  vicinae =
+    let
+      vicinaeOverlay = inputs.vicinae.overlays.default final prev;
+      numen = inputs.vicinae.inputs.numen.packages.${targetSystem}.numen.override {
+        stdenv = final.gcc15Stdenv;
+        withRepl = false;
+      };
+    in
+    vicinaeOverlay.vicinae.override { inherit numen; };
   llama-cpp-prism-rocm = prismLlamaCpp "rocm";
   llama-cpp-prism-vulkan = prismLlamaCpp "vulkan";
   # Short alias matching the upstream executable name.

@@ -40,7 +40,7 @@
       # older pin breaks patchelf's upstream patch during the Hermes build.
     };
     vicinae = {
-      url = "github:vicinaehq/vicinae";
+      url = "github:vicinaehq/vicinae/v0.31.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
