@@ -100,6 +100,11 @@ let
         LLAMA_BUILD_NUMBER=10743 npm run build
         popd
       '';
+      # PrismML's fork retains tests that reference removed ggml graph APIs
+      # (ggml_graph_plan/ggml_graph_compute), so the test target fails to link.
+      # This package is consumed for inference, not for its test suite.
+      cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DLLAMA_BUILD_TESTS:BOOL=FALSE" ];
+      doCheck = false;
       # This fork is pinned to a PrismML tag; do not let the dynamic package
       # updater inherit llama.cpp's upstream update script.
       passthru = (old.passthru or { }) // {
