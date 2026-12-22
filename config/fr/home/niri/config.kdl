@@ -747,3 +747,6 @@ layer-rule {
 }
 
 include "noctalia.kdl"
+
+// Added by Kimochi. Move this line above your own binds if you want yours to win on conflicts.
+include optional=true "kimochi.kdl"
