@@ -77,6 +77,7 @@ in
     ../../modules/home/bb-app.nix
     ../../modules/home/programs/direnv.nix
     ../../modules/home/programs/foundry.nix
+    ../../modules/home/programs/herdr-core.nix
     ../../modules/home/programs/nushell.nix
     ../../modules/home/skills.nix
     ../../modules/home/programs/nushell-session-vars.nix
@@ -190,6 +191,10 @@ in
     settings = {
       onboarding = false;
       theme.name = "gruvbox";
+      terminal = {
+        default_shell = "${pkgs.nushell}/bin/nu";
+        shell_mode = "non_login";
+      };
       experimental.kitty_graphics = true;
       # Direct Alt+arrow pane focus instead of prefix chords (prefix+h/j/k/l).
       keys = {

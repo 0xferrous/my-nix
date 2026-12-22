@@ -55,7 +55,7 @@
     "ctrl-shift-f": "pane.zoom",
     "ctrl-alt-enter": "pane.split:down",
     "ctrl-shift-enter": "pane.split:right",
-    "ctrl-shift-w": "tab.close",
+    "ctrl-shift-w": "pane.close",
     "ctrl-shift-x": "pane.close",
     "ctrl-shift-z": "pane.zoom",
     "ctrl-shift-l": "layout.switch",
@@ -85,6 +85,12 @@
     "ctrl-v": "terminal.paste_image",
     "ctrl-insert": "terminal.copy",
     "shift-insert": "terminal.paste",
-    "shift-enter": "send:\n"
+    "shift-enter": "send:\n",
+    "shift-up": { "command": "terminal.scroll", "args": { "lines": -1 } },
+    "shift-down": { "command": "terminal.scroll", "args": { "lines": 1 } },
+    "shift-pageup": { "command": "terminal.scroll", "args": { "pages": -1 } },
+    "shift-pagedown": { "command": "terminal.scroll", "args": { "pages": 1 } },
+    "shift-home": { "command": "terminal.scroll", "args": { "to": "top" } },
+    "shift-end": { "command": "terminal.scroll", "args": { "to": "bottom" } }
   }
 }
