@@ -259,6 +259,16 @@ in
   # reqwest clients, which fail in the Nix sandbox without a CA bundle. Point
   # them at nixpkgs' cacert so the upstream test suite still runs.
   numr = inputs.numr.${targetSystem}.packages.default.overrideAttrs (old: {
+    # aws-lc-sys otherwise receives AWS_LC_SYS_USE_SYSTEM=1 in this build
+    # environment, but no system AWS-LC is provided. Force its bundled source
+    # build instead of requiring an unavailable system installation.
+    AWS_LC_SYS_USE_SYSTEM = "0";
+    AWS_LC_SYS_USE_SYSTEM_x86_64_unknown_linux_gnu = "0";
+    preBuild = (old.preBuild or "") + ''
+      unset AWS_LC_SYS_SYSTEM_DIR AWS_LC_SYS_SYSTEM_DIR_x86_64_unknown_linux_gnu
+      export AWS_LC_SYS_USE_SYSTEM=0
+      export AWS_LC_SYS_USE_SYSTEM_x86_64_unknown_linux_gnu=0
+    '';
     nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ final.cacert ];
     preCheck = (old.preCheck or "") + ''
       export SSL_CERT_FILE=${final.cacert}/etc/ssl/certs/ca-bundle.crt
