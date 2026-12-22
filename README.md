@@ -91,6 +91,7 @@ Packages provided by the overlay:
 | `herdr-app` | Herdr desktop app for terminals and coding agents; reuses the `llm-agents.nix` package |
 | `herdr-core` | Herdr's persistent terminal/agent service and `hc` CLI; reuses the `llm-agents.nix` package |
 | `hex` | Hex local voice dictation (Linux beta); reuses the upstream flake package and keeps it on this flake's nixpkgs so its glibc matches the host's Vulkan drivers (x86_64 Linux only) |
+| `luciole` | Luciole native Wayland file manager; reuses the upstream flake package so it substitutes from the Noctalia binary cache |
 | `sonora` | Sonora native music streaming client for Spotify, Apple Music, YouTube Music, Tidal, Deezer, Jellyfin, Plex, Subsonic, and local files; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icons, and licenses |
 | `dev-essentials` | combined package exposing the shared development essentials on one `PATH` |
 | `executor` | Executor integration service and CLI; reuses the `llm-agents.nix` package |

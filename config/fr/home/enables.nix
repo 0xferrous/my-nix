@@ -23,6 +23,10 @@ in
       # Nushell integration is assembled in misc.nix alongside Carapace.
       enableNushellIntegration = false;
     };
+    luciole = {
+      enable = true;
+      package = pkgs.luciole;
+    };
     noti.enable = true;
     zoxide.enable = true;
     zoxide.enableZshIntegration = lib.mkForce false;
