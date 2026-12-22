@@ -964,11 +964,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795499982,
-        "narHash": "sha256-DQWSSUwnY424Vh0X2FytHJyn8oatage+eUrB5WMKlaQ=",
+        "lastModified": 1797667636,
+        "narHash": "sha256-SuBL/9I0OG7dN4e88aXGN/vrXq1u9ndENz5Dd8d6alM=",
         "owner": "niri-wm",
         "repo": "niri",
-        "rev": "69a94bd64898bd83934a413721e7e010b05b720a",
+        "rev": "5e10102d8fb6c0273ac4993cf025c094972d601e",
         "type": "github"
       },
       "original": {
