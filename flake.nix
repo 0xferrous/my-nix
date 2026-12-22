@@ -128,7 +128,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     voxtype = {
-      url = "github:peteonrails/voxtype";
+      url = "github:peteonrails/voxtype/v1.3.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Hex local voice dictation. Upstream ships the Rust package expression,

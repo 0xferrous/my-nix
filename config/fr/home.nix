@@ -17,7 +17,7 @@ let
     device = keyboardBacklightDevice;
   };
 
-  voxtypePackage = myNixInputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system}.vulkan;
+  voxtypePackage = pkgs.voxtype-vulkan;
   voiceRecordToggle = pkgs.writeShellApplication {
     name = "fr-voice-record-toggle";
     runtimeInputs = [
