@@ -4,6 +4,13 @@
 final: prev:
 let
   targetSystem = final.stdenv.hostPlatform.system;
+  # Use Fenix's latest nightly components: rust-overlay is not installed into
+  # this overlay's package set, and the locked release predates Tern's exact
+  # date. Keep the build toolchain small by excluding docs and analysis tools.
+  ternRustToolchain = inputs.fenix.packages.${targetSystem}.latest;
+  ternRustPlatform = final.makeRustPlatform {
+    inherit (ternRustToolchain) cargo rustc;
+  };
   activitywatchSource = final.fetchFromGitHub {
     owner = "ActivityWatch";
     repo = "activitywatch";
@@ -106,6 +113,7 @@ let
 in
 {
   activitywatch = activitywatchPackage;
+  tern = final.callPackage ./tern.nix { rustPlatform = ternRustPlatform; };
   pnpm_9 = final.callPackage ./pnpm_9.nix { };
   # Plain-text bookkeeping CLI from beancount.io; the mobile app and web
   # dashboard are not packaged, only the `bea` command.
@@ -166,7 +174,9 @@ in
   "bb-android" = final."bb-android-x86_64";
   tolaria = final.callPackage ./tolaria/source.nix { };
   vicu = final.callPackage ./vicu.nix { };
+  vicu-mobile = final.callPackage ./vicu-mobile.nix { };
   hibi = final.callPackage ./hibi.nix { };
+  quiet-md = final.callPackage ./quiet-md.nix { };
   # Closed-source Electron edition of SilverBullet (unfree: free for personal
   # use, paid for work); wraps the official Linux AppImage.
   silverbullet-desktop = final.callPackage ./silverbullet-desktop.nix { };

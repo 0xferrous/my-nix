@@ -85,6 +85,7 @@ Packages provided by the overlay:
 | --- | --- |
 | `pi`, `abwrap`, `pi-acp` | `pi` wraps the llm-agents CLI with bundled extensions/theme and AI tooling; `abwrap` launches Nushell—or a directly selected entrypoint such as `pi`, `codex`, or `opencode`—inside Bubblewrap with a per-invocation writable Nix local-overlay store; `pi-acp` is the Agent Client Protocol adapter |
 | `activitywatch` | desktop time tracking with activity and window watchers, built from upstream v0.14.1 |
+| `tern` | native multiplexing terminal and session daemon, built from a pinned upstream source revision |
 | `beancount-io` | Beancount.io `bea` CLI for plain-text double-entry bookkeeping, built from the upstream PyPI sdist and wrapped with a pinned engine interpreter so it never provisions its own venv (only the CLI is packaged, not the mobile app or web dashboard) |
 | `herdr` | agent multiplexer that lives in your terminal |
 | `herdr-app` | Herdr desktop app for terminals and coding agents; reuses the `llm-agents.nix` package |
@@ -112,7 +113,9 @@ Packages provided by the overlay:
 | `bb-android-x86_64` / `bb-android-arm64-v8a` | bb Android APK built for x86_64 Waydroid or ARM64 phones; `bb-android` aliases the x86_64 build |
 | `tolaria` | Tolaria markdown knowledge-base desktop app (Tauri 2); ships as `.deb` from GitHub releases (pinned via `pkgs/tolaria/source-lock.nix`), unpacked and wrapped here with `nodejs` on PATH for the bundled MCP server |
 | `vicu` | Vicu, a keyboard-driven Vikunja desktop task manager; wraps the upstream Linux AppImage (x86_64 + arm64) in an FHS env and installs its desktop entry and icon |
+| `vicu-mobile` | Vicu for Android, built from upstream Kotlin/Compose/NDK source into a sideloadable release APK (debug-key signed) with the bundled whisper.cpp speech engine |
 | `hibi` | Hibi local-first Markdown and document editor; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icon, and MIME types |
+| `quiet-md` | Quiet local-first notes and rich-text editor built with Rust + GPUI; wraps the official Linux AppImage (x86_64) in an FHS env and exposes both the `quiet-md` desktop GUI and the bundled `quiet` CLI |
 | `silverbullet-desktop` | SilverBullet Desktop, the closed-source Electron edition of the SilverBullet Markdown PKM app; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env (unfree: free for personal use and education, paid for work) |
 | `lightpanda` | Lightpanda headless browser for AI agents and automation (Zig + V8, CDP/WebDriver BiDi server, `fetch`/`serve`/`agent` modes); ships as a prebuilt upstream release binary pinned by version and per-arch hash, since upstream's Nix build compiles Zig 0.17 against a V8 archive |
 | `kero` | Kero terminal for coding agents, built from the pinned upstream release with libghostty-vt and Linux desktop integration |
