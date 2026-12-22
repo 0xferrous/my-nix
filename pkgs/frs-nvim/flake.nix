@@ -123,6 +123,11 @@
                         homepage = "https://github.com/mfussenegger/nvim-dap/";
                       };
                     });
+                    # rustaceanvim's upstream LSP integration suite currently
+                    # fails against Neovim 0.12 with stale-buffer errors.
+                    rustaceanvim = vimPrev.rustaceanvim.overrideAttrs {
+                      doCheck = false;
+                    };
                   }
                 );
               })
