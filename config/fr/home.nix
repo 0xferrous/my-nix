@@ -77,6 +77,7 @@ in
     myNixInputs.noctalia.homeModules.default
     myNixInputs.voxtype.homeManagerModules.default
     myNixInputs.hex.homeManagerModules.default
+    myNixInputs.luciole.homeModules.default
   ]
   ++ lib.optionals (myNixInputs.drydock ? homeManagerModules) [
     myNixInputs.drydock.homeManagerModules.drydock-portal

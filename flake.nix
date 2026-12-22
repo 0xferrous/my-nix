@@ -118,6 +118,12 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Luciole native Wayland file manager. Deliberately omit nixpkgs.follows:
+    # upstream publishes Cachix binaries keyed to its own nixpkgs pin, and
+    # overriding any input changes the derivation hash and misses the cache.
+    luciole = {
+      url = "github:noctalia-dev/luciole/v1.2.0";
+    };
     # Upstream niri flake: builds the compositor from the niri repo's latest
     # commit instead of waiting for a nixpkgs release bump. The upstream flake
     # builds from source and publishes no binary cache, so every bump means a
@@ -327,6 +333,7 @@
                 herdr-app
                 herdr-core
                 hex
+                luciole
                 sonora
                 jj-hunk
                 google-authenticator-transfer-decode

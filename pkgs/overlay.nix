@@ -130,6 +130,9 @@ in
 
   # Hex local voice dictation: upstream maintains the Rust package expression,
   # so reuse it instead of copying it here. Upstream packages x86_64-linux only.
+  # Reuse the upstream flake package output so it substitutes from the
+  # Noctalia binary cache instead of rebuilding against this flake's nixpkgs.
+  luciole = inputs.luciole.packages.${targetSystem}.default;
   hex =
     if targetSystem == "x86_64-linux" then
       inputs.hex.packages.${targetSystem}.default

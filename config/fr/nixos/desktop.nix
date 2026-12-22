@@ -213,6 +213,9 @@ in
 
     services.gnome.at-spi2-core.enable = lib.mkDefault true;
 
+    # Luciole's Trash and remote-folder support needs the session GVfs services.
+    services.gvfs.enable = lib.mkDefault true;
+
     programs.niri = {
       enable = lib.mkDefault true;
 

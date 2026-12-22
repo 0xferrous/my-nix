@@ -17,7 +17,6 @@ let
 in
 {
   home.packages = [
-    pkgs.cosmic-files
     pkgs.railway-wallet
   ];
 
@@ -34,7 +33,7 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "inode/directory" = [ "com.system76.CosmicFiles.desktop" ];
+      "inode/directory" = [ "dev.noctalia.luciole.desktop" ];
       # Helium can be added here once it is included in nixpkgs.
       "text/html" = [ helium ];
       "x-scheme-handler/http" = [ helium ];

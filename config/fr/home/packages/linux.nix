@@ -26,7 +26,6 @@ with pkgs;
   wofi-emoji
   wlr-which-key
   xwayland-satellite
-  cosmic-files
   slurp
 
   # Rofi-based menus
