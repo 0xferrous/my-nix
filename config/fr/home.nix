@@ -171,7 +171,10 @@ in
 
     multiverse.enable = true;
 
-    services.executor.enable = true;
+    services.executor = {
+      enable = true;
+      hostname = "0.0.0.0";
+    };
 
     fr.direnv = {
       enable = true;
