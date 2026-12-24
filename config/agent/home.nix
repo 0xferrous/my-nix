@@ -203,8 +203,10 @@ in
         Wants = [ "network-online.target" ];
       };
       Service = {
-        # Allow direct tailnet browser access at http://fr-vm.tail850ead.ts.net:8799; Host includes the port.
-        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server --host 0.0.0.0 --public-host fr-vm.tail850ead.ts.net:8799";
+        # Pi Roam treats admitted non-loopback hosts as HTTPS (CSP, Origin
+        # checks and WebSockets use https/wss). Keep the server on loopback
+        # and expose it through Tailscale Serve's TLS endpoint on port 8799.
+        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server --public-host fr-vm.tail850ead.ts.net:8799";
         Restart = "on-failure";
         RestartSec = 2;
         WorkingDirectory = "/home/agent";
