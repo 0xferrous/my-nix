@@ -45,6 +45,7 @@ in
 {
   imports = [
     ../../modules/home/bb-app.nix
+    ../../modules/home/executor.nix
     ../../modules/home/programs/direnv.nix
     ../../modules/home/programs/foundry.nix
     ../../modules/home/programs/herdr-core.nix
@@ -187,6 +188,8 @@ in
       ];
     };
   };
+
+  services.executor.enable = true;
 
   fr.services.bbApp = lib.mkIf (bbPackage != null) {
     enable = true;
