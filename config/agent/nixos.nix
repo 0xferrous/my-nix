@@ -102,6 +102,7 @@ in
   };
 
   imports = [
+    ../../modules/nixos/tailscale-serve.nix
     impermanence.nixosModules.impermanence
     nix-index-database.nixosModules.nix-index
   ];
@@ -214,37 +215,7 @@ in
     };
 
     services.tailscale.enable = true;
-    # Pi Roam treats non-loopback hosts as HTTPS-only (CSP, Origin checks and
-    # WebSockets use https/wss). Terminate TLS on the tailnet with Tailscale
-    # Serve on port 8799 and proxy to the loopback-only Pi Roam server.
-    systemd.services.tailscale-serve-pi-roam = {
-      description = "Serve Pi Roam over Tailscale HTTPS";
-      wantedBy = [ "multi-user.target" ];
-      after = [
-        "tailscaled.service"
-        "network-online.target"
-      ];
-      wants = [ "network-online.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-      script = ''
-        i=0
-        while [ "$i" -lt 60 ]; do
-          state="$(${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | ${pkgs.jq}/bin/jq -r '.BackendState' 2>/dev/null || true)"
-          if [ "$state" = "Running" ]; then break; fi
-          i=$((i + 1))
-          ${pkgs.coreutils}/bin/sleep 2
-        done
-        i=0
-        while ! ${pkgs.tailscale}/bin/tailscale serve --bg --yes --https=8799 http://127.0.0.1:8799; do
-          i=$((i + 1))
-          if [ "$i" -ge 30 ]; then exit 1; fi
-          ${pkgs.coreutils}/bin/sleep 2
-        done
-      '';
-    };
+    fr.tailscaleServe.ports = [ 8799 ];
     services.caddy = {
       enable = true;
       configFile = "/persist/etc/caddy/Caddyfile";

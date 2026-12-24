@@ -20,6 +20,7 @@ Current public building blocks include:
 - `packages.<system>.install-bin`: helper that symlinks a path into `~/bin` using the path basename
 - [`docs/pending-changes.md`](./docs/pending-changes.md): rolling WIP / pending-change log
 - `nixosModules.virtiofsdNixStore`: socket-activated read-only `/nix/store` sharing via `virtiofsd`
+- `nixosModules.tailscaleServe`: publish local services as HTTPS endpoints on the tailnet via `tailscale serve` (`fr.tailscaleServe.ports` / `fr.tailscaleServe.targets`)
 - `homeManagerModules.vcs`: generic reusable Home Manager VCS identity projection module
 - `homeManagerModules.direnv`: reusable Home Manager direnv module with configurable Poetry/devenv stdlib helpers
 - `homeManagerModules.termfilechooser`: reusable Home Manager module for `xdg-desktop-portal-termfilechooser`
@@ -45,6 +46,7 @@ Root flake exports them separately:
 - `homeManagerModules.bb-app` exports `modules/home/bb-app.nix`
 - `homeManagerModules.beancount-io` exports `modules/home/beancount-io.nix`
 - `nixosModules.k3sMicrovm` exports `modules/nixos/k3s-microvm.nix`
+- `nixosModules.tailscaleServe` exports `modules/nixos/tailscale-serve.nix`
 - `homeConfigs.fr` exports `config/fr/home.nix`
 - `nixosConfigs.fr` exports `config/fr/nixos.nix`
 
