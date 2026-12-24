@@ -449,6 +449,7 @@ in
         ".config/ai.opencode.desktop"
         ".config/ai.opencode.desktop.dev"
         ".local/share/opencode"
+        ".local/share/executor"
         ".local/state/opencode"
         ".cache/opencode"
         ".pi"
