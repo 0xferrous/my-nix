@@ -203,7 +203,7 @@ in
         Wants = [ "network-online.target" ];
       };
       Service = {
-        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server";
+        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server --host 0.0.0.0";
         Restart = "on-failure";
         RestartSec = 2;
         WorkingDirectory = "/home/agent";
