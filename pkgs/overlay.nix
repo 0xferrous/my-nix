@@ -212,7 +212,9 @@ in
   dev-essentials = final.callPackage ./dev-essentials.nix {
     AIPackages = inputs.llm-agents.packages.${targetSystem};
   };
-  executor = inputs.llm-agents.packages.${targetSystem}.executor;
+  executor = final.callPackage ./executor.nix {
+    wrapBuddy = inputs.llm-agents.packages.${targetSystem}.wrapBuddy;
+  };
   obscura = final.callPackage ./obscura/package.nix { };
   nash = final.callPackage ./nash.nix { };
   google-authenticator-transfer-decode =
