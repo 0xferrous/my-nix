@@ -203,7 +203,8 @@ in
         Wants = [ "network-online.target" ];
       };
       Service = {
-        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server --host 0.0.0.0";
+        # Allow direct tailnet browser access at http://fr-vm:8799; Host includes the port.
+        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server --host 0.0.0.0 --public-host fr-vm:8799";
         Restart = "on-failure";
         RestartSec = 2;
         WorkingDirectory = "/home/agent";
