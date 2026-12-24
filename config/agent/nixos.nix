@@ -188,6 +188,7 @@ in
         AIPackages.opencode
         home-manager
         nvimPackage
+        pkgs.pi-roam
       ]
       ++ lib.optional includeCodexDesktop AIPackages.chatgpt
       ++ lib.optional (system == "x86_64-linux") pkgs.ironclaw
@@ -220,6 +221,23 @@ in
     };
     systemd.services.caddy.unitConfig.ConditionPathExists = "/persist/etc/caddy/Caddyfile";
     services.journald.settings.Journal.Storage = "persistent";
+
+    # Pi Roam is per-user: run the server in the foreground under the agent's
+    # systemd user manager (linger is enabled below). Restart=on-failure covers
+    # crashes and the server's RESTART_EXIT (75); an explicit pi-roam stop exits
+    # cleanly and leaves it stopped until the unit is started again.
+    systemd.user.services.pi-roam = {
+      description = "Pi Roam server";
+      wantedBy = [ "default.target" ];
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server";
+        Restart = "on-failure";
+        RestartSec = 2;
+        WorkingDirectory = "/home/agent";
+      };
+    };
 
     # Upstream services.cloudflared only supports locally-managed tunnels
     # (tunnel UUID + credentials file + declarative ingress). The agent VM is
@@ -452,6 +470,9 @@ in
         ".local/state/opencode"
         ".cache/opencode"
         ".pi"
+        ".config/pi"
+        ".local/share/pi"
+        ".local/state/pi"
         ".cache/pypoetry"
         ".config/pypoetry"
         ".local/share/pypoetry"
