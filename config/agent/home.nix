@@ -68,6 +68,7 @@ in
         pkgs.lightpanda
         pkgs.herdr-core
         piPackage
+        pkgs.pi-roam
         pkgs.waypipe
         pkgs.xwayland-satellite
         myNixInputs.codexbar.packages.${system}.default
@@ -195,6 +196,21 @@ in
   };
 
   systemd.user.services = {
+    pi-roam = {
+      Unit = {
+        Description = "Pi Roam server";
+        After = [ "network-online.target" ];
+        Wants = [ "network-online.target" ];
+      };
+      Service = {
+        ExecStart = "${pkgs.pi-roam}/bin/pi-roam server";
+        Restart = "on-failure";
+        RestartSec = 2;
+        WorkingDirectory = "/home/agent";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+
     herdr = {
       Unit.Description = "Herdr agent multiplexer server";
       Service = {
