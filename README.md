@@ -84,6 +84,7 @@ Packages provided by the overlay:
 | package | description |
 | --- | --- |
 | `pi`, `abwrap`, `pi-acp` | `pi` wraps the llm-agents CLI with bundled extensions/theme and AI tooling; `abwrap` launches Nushell—or a directly selected entrypoint such as `pi`, `codex`, or `opencode`—inside Bubblewrap with a per-invocation writable Nix local-overlay store; `pi-acp` is the Agent Client Protocol adapter |
+| `pi-roam` | Pi Roam server and CLI (`pi-roam`), installed from the upstream npm package with Node 26.15.1+ |
 | `activitywatch` | desktop time tracking with activity and window watchers, built from upstream v0.14.1 |
 | `tern` | native multiplexing terminal and session daemon, built from a pinned upstream source revision |
 | `beancount-io` | Beancount.io `bea` CLI for plain-text double-entry bookkeeping, built from the upstream PyPI sdist and wrapped with a pinned engine interpreter so it never provisions its own venv (only the CLI is packaged, not the mobile app or web dashboard) |

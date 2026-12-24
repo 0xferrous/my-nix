@@ -252,6 +252,7 @@ in
     opencode = inputs.llm-agents.packages.${targetSystem}.opencode;
   };
   pi-acp = inputs.llm-agents.packages.${targetSystem}.pi-acp;
+  pi-roam = final.callPackage ./pi-roam/package.nix { };
   # Use llm-agents.nix's pinned nixpkgs for zoxide: the corresponding
   # aarch64-linux and x86_64-linux outputs are available from cache.nixos.org,
   # while this flake's newer nixpkgs pin is not.

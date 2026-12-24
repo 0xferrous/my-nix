@@ -345,6 +345,7 @@
                 activitywatch
                 "beancount-io"
                 pi-acp
+                pi-roam
                 takopi
                 tron-wallet-cli
                 tron-wallet-cli-java
