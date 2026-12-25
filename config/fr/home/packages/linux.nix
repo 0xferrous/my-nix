@@ -80,6 +80,9 @@ with pkgs;
   man-pages-posix
   man-pages
 
+  # Task management (Linux-only AppImage wrapper)
+  vicu
+
   # Linux desktop
   emacs-pgtk
   libreoffice-qt6
