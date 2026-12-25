@@ -22,6 +22,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The wrapped Neovim closure (all LSP servers, grammars, and the Lean 4
+      # toolchain) is large enough that GitHub's 14 GB runner disk can fill
+      # while Nix populates the store. Remove unused preinstalled toolchains
+      # first.
+      - name: Free disk space
+        run: |
+          sudo rm -rf \
+            /usr/local/lib/android \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost \
+            /usr/lib/jvm \
+            /usr/local/share/chromium \
+            /opt/microsoft/msedge \
+            /opt/microsoft/powershell \
+            /usr/share/swift \
+            /var/lib/docker \
+            /var/cache/apt/archives/*.deb
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          df -h
+
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v19
 
