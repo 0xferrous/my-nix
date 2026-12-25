@@ -103,9 +103,7 @@ Packages provided by the overlay:
 | `tron-wallet-cli` | agent-first TRON command-line wallet (TypeScript), built from source |
 | `tron-wallet-cli-java` | original interactive TRON wallet REPL (Java, Gradle fat jar) |
 | `terminal-control` | control, inspect, test, and capture real terminal applications for agents and TUI review |
-
 | `ssh-tmp` | SSH with an ephemeral Ed25519 identity, empty configuration, and no agent identities |
-
 | `microsandbox` / `msb` | Prebuilt microsandbox CLI and libkrunfw runtime from the upstream GitHub release (Linux x86_64 and aarch64) |
 | `llama-cpp-prism-rocm`, `llama-cpp-prism-vulkan` | PrismML's ROCm/HIP- and Vulkan-enabled llama.cpp fork for Ternary Bonsai GGUF models |
 | `ironclaw` | secure personal AI assistant; reuses the `llm-agents.nix` package |
