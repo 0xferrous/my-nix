@@ -170,6 +170,7 @@
     frs-nvim = {
       url = "path:./pkgs/frs-nvim";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.foundry-stable.follows = "foundry-stable";
     };
     kero-src = {
       url = "github:egoist/kero/v2.1.24";

@@ -113,7 +113,7 @@ local fixtures = {
   dhall_lsp_server = { path = "main.dhall", filetype = "dhall" },
   ocamllsp = { path = "main.ml", filetype = "ocaml" },
   leanls = { path = "main.lean", filetype = "lean", extra_bins = { "lean" } },
-  solar = { path = "src/Smoke.sol", filetype = "solidity" },
+  forge_lsp = { path = "src/Smoke.sol", filetype = "solidity" },
   zk = { path = "README.md", filetype = "markdown" },
   noir = { path = "README.md", filetype = "markdown" },
 }
