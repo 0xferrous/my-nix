@@ -1,7 +1,15 @@
 { config, lib, ... }:
 let
   cfg = config.fr.public;
-  caddyHosts = lib.attrNames (config.services.caddy.virtualHosts or { });
+  stripScheme =
+    host:
+    if lib.hasPrefix "http://" host then
+      lib.removePrefix "http://" host
+    else if lib.hasPrefix "https://" host then
+      lib.removePrefix "https://" host
+    else
+      host;
+  caddyHosts = map stripScheme (lib.attrNames (config.services.caddy.virtualHosts or { }));
 in
 {
   config = lib.mkIf cfg.enable {
