@@ -18,8 +18,8 @@ local servers = {
   nushell = {},
   marksman = {},
   taplo = {},
-  solar = {
-    cmd = { "solar", "lsp" },
+  forge_lsp = {
+    cmd = { "forge", "lsp", "--stdio" },
     filetypes = { "solidity" },
     root_markers = { "foundry.toml", ".git" },
   },

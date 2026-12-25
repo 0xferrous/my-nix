@@ -9,8 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ethereum-nix = {
-      url = "github:nix-community/ethereum.nix";
+    foundry-stable = {
+      url = "github:shazow/foundry.nix/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -237,7 +237,7 @@
             ccls = ccls;
             marksman = marksman;
             taplo = taplo;
-            solar = inputs."ethereum-nix".packages.${system}.solar;
+            forge = inputs.foundry-stable.defaultPackage.${system};
             zls = zls;
             zig = zig;
             ty = ty;
@@ -258,7 +258,7 @@
             "ccls"
             "marksman"
             "taplo"
-            "solar"
+            "forge"
             "zls"
             "zig"
             "ty"
