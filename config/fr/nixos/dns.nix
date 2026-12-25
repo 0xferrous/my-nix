@@ -37,13 +37,9 @@ in
 
     networking = {
       networkmanager = {
+        # Keep /etc/resolv.conf pointed at systemd-resolved so link-specific
+        # DNS (including Tailscale split DNS) is not bypassed.
         dns = lib.mkDefault "systemd-resolved";
-        # Prefer public resolvers over DHCP-provided router DNS. Some LAN
-        # routers time out on UDP/53, adding ~15s to first requests.
-        insertNameservers = lib.mkDefault [
-          "1.1.1.1"
-          "1.0.0.1"
-        ];
       };
       hosts = lib.mkIf (caddyHosts != [ ]) {
         "127.0.0.1" = caddyHosts;
