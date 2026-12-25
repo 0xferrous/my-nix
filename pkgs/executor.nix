@@ -79,7 +79,8 @@ stdenv.mkDerivation {
     # The .node addons are dlopen'd, so wrapBuddy leaves them alone and they
     # resolve through LD_LIBRARY_PATH.
     makeWrapper $out/lib/${pname}/bin/executor $out/bin/executor \
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
+      --run 'export EXECUTOR_DATA_DIR="''${EXECUTOR_DATA_DIR:-$HOME/.local/share/executor}"'
 
     runHook postInstall
   '';

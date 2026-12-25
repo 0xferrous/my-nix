@@ -48,6 +48,11 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [ cfg.package ];
 
+    # The CLI discovers the running daemon through this directory. Keep it in
+    # sync with the directory pinned into the user service, otherwise
+    # `executor open` checks ~/.executor while the service writes elsewhere.
+    home.sessionVariables.EXECUTOR_DATA_DIR = toString cfg.dataDir;
+
     home.activation.executorDataDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       $DRY_RUN_CMD mkdir -p ${lib.escapeShellArg cfg.dataDir}
     '';
