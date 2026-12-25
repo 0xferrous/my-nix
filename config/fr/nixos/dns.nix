@@ -19,6 +19,8 @@ in
         Cache = "yes";
         DNSOverTLS = lib.mkDefault "opportunistic";
         DNSSEC = lib.mkDefault "allow-downgrade";
+        # Avahi owns mDNS on this host; do not run a second mDNS responder.
+        MulticastDNS = lib.mkDefault "no";
         DNSStubListener = "yes";
         DNS = lib.mkDefault [
           "1.1.1.1#cloudflare-dns.com"
