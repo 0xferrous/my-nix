@@ -194,6 +194,12 @@ def hold-key [xid: string, key: string, seconds: float, input_mode: string] {
     trap 'exit 130' INT TERM HUP
 
     timeout 3 xdotool windowfocus --sync "$target" || exit 1
+    focused="$(xdotool getwindowfocus 2>/dev/null || true)"
+    if [ "$focused" != "$target" ]; then
+      echo "failed to focus target X11 window (wanted $target, got ${focused:-none})" >&2
+      exit 1
+    fi
+    sleep 0.1
     xdotool keydown "$key" || exit 1
     sleep "$seconds"
     xdotool keyup "$key" || exit 1
@@ -210,140 +216,21 @@ def hold-key [xid: string, key: string, seconds: float, input_mode: string] {
   }
 }
 
-def png-ok [path: string] {
-  if not ($path | path exists) {
-    return false
-  }
-  let size = (ls $path | get size | first)
-  $size != 0B
-}
-
-def capture-via-screencast [niri_id: int, out_path: string] {
-  let signal_file = (^mktemp --suffix .sig | str trim)
-  mut monitor_pid = -1
-  mut session_path = ""
-
-  let result = (try {
-    let create = (^gdbus call --session --dest org.gnome.Mutter.ScreenCast --object-path /org/gnome/Mutter/ScreenCast --method org.gnome.Mutter.ScreenCast.CreateSession "@a{sv} {}" | complete)
-    if $create.exit_code != 0 {
-      error make { msg: $"CreateSession failed: ($create.stderr | str trim)" }
-    }
-    $session_path = (extract-object-path $create.stdout)
-
-    let record = (^gdbus call --session --dest org.gnome.Mutter.ScreenCast --object-path $session_path --method org.gnome.Mutter.ScreenCast.Session.RecordWindow $"@a{sv} {'window-id': <uint64 ($niri_id)>}" | complete)
-    if $record.exit_code != 0 {
-      error make { msg: $"RecordWindow failed: ($record.stderr | str trim)" }
-    }
-    let stream_path = (extract-object-path $record.stdout)
-
-    let monitor = (^sh -c 'stdbuf -oL -eL gdbus monitor --session --object-path "$1" > "$2" 2>&1 & echo $!' sh $stream_path $signal_file | complete)
-    if $monitor.exit_code != 0 {
-      error make { msg: $"could not start gdbus monitor: ($monitor.stderr | str trim)" }
-    }
-    $monitor_pid = ($monitor.stdout | str trim | into int)
-
-    mut monitor_ready = false
-    mut i = 0
-    while $i < 40 and not $monitor_ready {
-      sleep 50ms
-      if ($signal_file | path exists) {
-        let contents = (try { open --raw $signal_file } catch { "" })
-        if not ($contents | is-empty) {
-          $monitor_ready = true
-        }
-      }
-      $i += 1
-    }
-    if not $monitor_ready {
-      error make { msg: "timed out waiting for gdbus monitor to connect" }
-    }
-
-    let start = (^gdbus call --session --dest org.gnome.Mutter.ScreenCast --object-path $session_path --method org.gnome.Mutter.ScreenCast.Session.Start | complete)
-    if $start.exit_code != 0 {
-      error make { msg: $"Session.Start failed: ($start.stderr | str trim)" }
-    }
-
-    mut node_id = ""
-    mut j = 0
-    while $j < 100 and ($node_id | is-empty) {
-      sleep 50ms
-      let contents = (try { open --raw $signal_file } catch { "" })
-      let matches = ($contents | parse -r "PipeWireStreamAdded.*uint32 (?P<node>[0-9]+)")
-      if ($matches | length) > 0 {
-        $node_id = ($matches | last | get node)
-      }
-      $j += 1
-    }
-    if ($node_id | is-empty) {
-      error make { msg: "timed out waiting for PipeWireStreamAdded signal" }
-    }
-
-    let pipelines = [
-      $"pipewiresrc path=($node_id) ! glupload ! glcolorconvert ! gldownload ! videoconvert ! pngenc ! filesink location=($out_path)"
-      $"pipewiresrc path=($node_id) ! videoconvert ! pngenc ! filesink location=($out_path)"
-    ]
-    mut ok = false
-    mut last_error = ""
-    for pipeline in $pipelines {
-      try { ^rm --force $out_path | complete | ignore } catch {}
-      let run = (^timeout 8 gst-launch-1.0 -q $pipeline | complete)
-      if $run.exit_code == 0 and (png-ok $out_path) {
-        $ok = true
-        break
-      }
-      $last_error = $"gst-launch exit=($run.exit_code) stderr=($run.stderr | str trim)"
-    }
-    if not $ok {
-      error make { msg: $"PipeWire capture failed: ($last_error)" }
-    }
-    { ok: true, method: "niri-screencast" }
-  } catch {|err|
-    {
-      ok: false
-      error: (error-text $err)
-    }
-  })
-
-  if $monitor_pid >= 0 {
-    try { ^sh -c 'kill "$1" >/dev/null 2>&1 || true' sh ($monitor_pid | into string) | complete | ignore } catch {}
-  }
-  if ($session_path | is-not-empty) {
-    try { ^gdbus call --session --dest org.gnome.Mutter.ScreenCast --object-path $session_path --method org.gnome.Mutter.ScreenCast.Session.Stop | complete | ignore } catch {}
-  }
-  try { ^rm --force $signal_file | complete | ignore } catch {}
-  $result
-}
-
 def capture-via-x11 [xid: string, out_path: string] {
   try { ^rm --force $out_path | complete | ignore } catch {}
-  let result = (^import -window $xid $out_path | complete)
-  if $result.exit_code == 0 and (png-ok $out_path) {
-    { ok: true, method: "x11-import" }
+  let result = (^maim -i $xid $out_path | complete)
+  if $result.exit_code == 0 and ($out_path | path exists) and ((ls $out_path | get size | first) != 0B) {
+    { ok: true, method: "maim" }
   } else {
     {
       ok: false
-      error: $"import failed with exit code ($result.exit_code): ($result.stderr | str trim)"
+      error: $"maim failed with exit code ($result.exit_code): ($result.stderr | str trim)"
     }
   }
 }
 
-def capture-window [niri_id: int, xid: string, out_path: string] {
-  let screencast = (capture-via-screencast $niri_id $out_path)
-  if $screencast.ok {
-    return $screencast
-  }
-  let x11 = (capture-via-x11 $xid $out_path)
-  if $x11.ok {
-    return {
-      ok: true
-      method: $x11.method
-      note: $screencast.error
-    }
-  }
-  {
-    ok: false
-    error: $"screencast: ($screencast.error); x11: ($x11.error)"
-  }
+def capture-window [xid: string, out_path: string] {
+  capture-via-x11 $xid $out_path
 }
 
 def main [
@@ -439,7 +326,7 @@ def main [
 
         let shot_path = ($out_dir | path join $"(file-timestamp).png")
         write-log $log_file "INFO" $"cycle ($cycle): screenshot target=($shot_path)"
-        let shot_result = (capture-window $niri_id $xid $shot_path)
+        let shot_result = (capture-window $xid $shot_path)
         if $shot_result.ok {
           let note = ((($shot_result | get -o note) | default "") | into string)
           let note_suffix = if ($note | is-empty) { "" } else { $" fallback_reason=($note)" }
