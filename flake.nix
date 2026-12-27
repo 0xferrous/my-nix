@@ -333,6 +333,7 @@
                 fr-frame-summon
                 fr-kbd-backlight
                 waydroid-size
+                roblox-afk
                 dev-essentials
                 executor
                 git-hunk

@@ -149,6 +149,7 @@ in
   fr-frame-summon = final.callPackage ./frame-summon.nix { };
   fr-kbd-backlight = final.callPackage ./keyboard-backlight.nix { };
   waydroid-size = final.callPackage ./waydroid-size.nix { };
+  roblox-afk = final.callPackage ./roblox-afk.nix { };
   git-hunk = final.callPackage ./git-hunk.nix { };
   ironclaw = inputs.llm-agents.packages.${targetSystem}.ironclaw;
   iron-proxy = final.callPackage ./iron-proxy.nix { };

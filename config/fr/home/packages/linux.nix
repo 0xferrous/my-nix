@@ -20,6 +20,9 @@ with pkgs;
   wf-recorder
   wl-screenrec
 
+  # Background Roblox/Sober keep-alive helper
+  roblox-afk
+
   # Wayland compositors and utilities
   cage
   wofi-pass
