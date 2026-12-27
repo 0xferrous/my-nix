@@ -96,7 +96,7 @@ def get-window-geometry [xid: string] {
   }
 }
 
-def resolve-x11-window [niri_window: record, xid_override: string] {
+def resolve-x11-window [niri_window: record, xid_override: any] {
   if $xid_override != null and not ($xid_override | is-empty) {
     let geometry = (get-window-geometry $xid_override)
     if $geometry == null {
