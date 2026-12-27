@@ -158,6 +158,11 @@ Current NixOS baseline:
 - enables a Caddy vhost for `http://ghmd.localhost`
 - serves Rust docs at `http://rustdoc.localhost`
 - maps `ghmd.localhost` and `rustdoc.localhost` to `127.0.0.1` with `networking.hosts`
+- imports [`windows-vm.nix`](https://github.com/0xferrous/windows-vm.nix) and enables the Windows 11 VM with
+  `services.windows-vm`, reading the Windows password from
+  `/run/secrets/windows-vm-password` and allowing `fr.public.user` to manage
+  the VM unit through polkit (override `services.windows-vm.*` in private
+  config if needed)
 - sets opinionated defaults on upstream `services.ghmd`:
   - `host = "127.0.0.1"`
   - `port = 9000`

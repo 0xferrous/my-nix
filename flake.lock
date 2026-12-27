@@ -972,6 +972,22 @@
         "type": "github"
       }
     },
+    "nix-options-search": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780566655,
+        "narHash": "sha256-Hg0DhHLgSp7Dhe/bUJNLCsGFUfJ55ZAul32kMpTAjmU=",
+        "owner": "nixbld",
+        "repo": "nix-options-search",
+        "rev": "ad6f77e85fc41734c85bd71e3b3bb3a85190997b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixbld",
+        "repo": "nix-options-search",
+        "type": "github"
+      }
+    },
     "nix-wrapper-modules": {
       "inputs": {
         "nixpkgs": [
@@ -1569,6 +1585,7 @@
         "vicinae": "vicinae",
         "voxtype": "voxtype",
         "wifitui": "wifitui",
+        "windows-vm": "windows-vm",
         "zen-browser": "zen-browser"
       }
     },
@@ -1900,6 +1917,27 @@
       "original": {
         "owner": "shazow",
         "repo": "wifitui",
+        "type": "github"
+      }
+    },
+    "windows-vm": {
+      "inputs": {
+        "nix-options-search": "nix-options-search",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798355051,
+        "narHash": "sha256-p/v11p5qMxImRWi+Q5TwlGf7Df8C8JR9r2gu6g57n9o=",
+        "owner": "0xferrous",
+        "repo": "windows-vm.nix",
+        "rev": "f1d20e7b14d02dfff6db862733e6756f6fb600c7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xferrous",
+        "repo": "windows-vm.nix",
         "type": "github"
       }
     },

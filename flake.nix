@@ -187,6 +187,11 @@
       url = "github:0xferrous/drydock";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Windows 11 VM (dockur/windows in Docker with FreeRDP/RemoteApp).
+    windows-vm = {
+      url = "github:0xferrous/windows-vm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -200,6 +205,7 @@
       noctalia-greeter,
       nix-index-database,
       home-manager,
+      windows-vm,
       ...
     }:
     let
@@ -497,6 +503,7 @@
                 ghmd
                 multiverse
                 noctalia-greeter
+                windows-vm
                 ;
             })
           ];

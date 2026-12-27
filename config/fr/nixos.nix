@@ -3,6 +3,7 @@
   ghmd,
   multiverse,
   noctalia-greeter,
+  windows-vm,
 }:
 import ./nixos {
   inherit
@@ -10,5 +11,6 @@ import ./nixos {
     ghmd
     multiverse
     noctalia-greeter
+    windows-vm
     ;
 }

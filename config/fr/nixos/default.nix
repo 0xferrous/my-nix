@@ -3,6 +3,7 @@
   ghmd,
   multiverse,
   noctalia-greeter,
+  windows-vm,
 }:
 {
   ...
@@ -12,6 +13,7 @@
     ghmd.nixosModules.default
     multiverse.nixosModules.default
     noctalia-greeter.nixosModules.default
+    windows-vm.nixosModules.default
     ../../../modules/nixos/ash-vm-network.nix
     ../../../modules/nixos/bluetooth-keyboard-wake.nix
     ../../../modules/nixos/iron-proxy.nix
@@ -31,5 +33,6 @@
     ./ssh.nix
     ./waydroid.nix
     ./vikunja.nix
+    ./windows-vm.nix
   ];
 }
