@@ -169,13 +169,36 @@ def resolve-x11-window [niri_window: record, xid_override: any] {
   }
 }
 
-def hold-key [xid: string, key: string, seconds: float] {
-  let shell_script = r#'
+def hold-key [xid: string, key: string, seconds: float, input_mode: string] {
+  let shell_script = if $input_mode == "xsend" {
+    r#'
     xdotool keydown --window "$1" "$2" || exit 1
     trap 'xdotool keyup --window "$1" "$2" >/dev/null 2>&1 || true' EXIT INT TERM HUP
     sleep "$3"
     xdotool keyup --window "$1" "$2"
   '#
+  } else {
+    r#'
+    target="$1"
+    key="$2"
+    seconds="$3"
+    prev="$(xdotool getwindowfocus 2>/dev/null || true)"
+
+    cleanup() {
+      xdotool keyup "$key" >/dev/null 2>&1 || true
+      if [ -n "$prev" ] && [ "$prev" != "0" ] && [ "$prev" != "$target" ]; then
+        xdotool windowfocus "$prev" >/dev/null 2>&1 || true
+      fi
+    }
+    trap cleanup EXIT
+    trap 'exit 130' INT TERM HUP
+
+    timeout 3 xdotool windowfocus --sync "$target" || exit 1
+    xdotool keydown "$key" || exit 1
+    sleep "$seconds"
+    xdotool keyup "$key" || exit 1
+  '#
+  }
   let result = (^sh -c $shell_script sh $xid $key ($seconds | into string) | complete)
   if $result.exit_code == 0 {
     { ok: true }
@@ -330,6 +353,7 @@ def main [
   --interval: int = 180
   --hold: float = 3.0
   --window-id: string
+  --input-mode: string = "focus-xtest"
   --once
 ] {
   if $interval <= 0 {
@@ -338,6 +362,10 @@ def main [
   }
   if $hold <= 0 {
     print --stderr "--hold must be positive"
+    exit 2
+  }
+  if $input_mode != "focus-xtest" and $input_mode != "xsend" {
+    print --stderr "--input-mode must be focus-xtest or xsend"
     exit 2
   }
 
@@ -357,7 +385,7 @@ def main [
   ^mkdir -p $out_dir $log_dir | complete | ignore
   ^touch $log_file | complete | ignore
 
-  write-log $log_file "INFO" $"starting pid=($nu.pid) out_dir=($out_dir) log_file=($log_file) pattern=($pattern) interval=($interval)s hold=($hold)s once=($once)"
+  write-log $log_file "INFO" $"starting pid=($nu.pid) out_dir=($out_dir) log_file=($log_file) pattern=($pattern) interval=($interval)s hold=($hold)s input_mode=($input_mode) once=($once)"
 
   mut cycle = 0
   loop {
@@ -396,8 +424,13 @@ def main [
         write-log $log_file "INFO" $"cycle ($cycle): resolved X11 window id=($xid) geometry=($geometry.width)x($geometry.height) candidates=($resolved.candidates)"
 
         let key = if ((^shuf -i 0-1 -n 1 | str trim) == "0") { "Left" } else { "Right" }
-        write-log $log_file "INFO" $"cycle ($cycle): sending key=($key) keydown and holding for ($hold)s to X11 window ($xid)"
-        let hold_result = (hold-key $xid $key $hold)
+        let mode_note = if $input_mode == "focus-xtest" {
+          " temporarily focusing X11 window and restoring previous X11 focus after release"
+        } else {
+          " via XSendEvent"
+        }
+        write-log $log_file "INFO" $"cycle ($cycle): sending key=($key) keydown and holding for ($hold)s to X11 window ($xid) mode=($input_mode)($mode_note)"
+        let hold_result = (hold-key $xid $key $hold $input_mode)
         if $hold_result.ok {
           write-log $log_file "INFO" $"cycle ($cycle): sent key=($key) keyup after ($hold)s"
         } else {
