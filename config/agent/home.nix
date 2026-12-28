@@ -199,6 +199,7 @@ in
   fr.services.rakazo = {
     enable = true;
     package = pkgs.rakazo;
+    webHost = "0.0.0.0";
     # The agent VM has no Docker daemon; configure a remote provider in
     # ~/.config/rakazo/rakazo.env when bot computers are needed.
     sandboxProvider = "none";
