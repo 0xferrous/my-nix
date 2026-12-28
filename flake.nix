@@ -368,6 +368,7 @@
                 hibi
                 quiet-md
                 rakazo
+                rakazo-desktop
                 lightpanda
                 kero
                 kimochi

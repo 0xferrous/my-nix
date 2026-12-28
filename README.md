@@ -121,6 +121,7 @@ Packages provided by the overlay:
 | `hibi` | Hibi local-first Markdown and document editor; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icon, and MIME types |
 | `quiet-md` | Quiet local-first notes and rich-text editor built with Rust + GPUI; wraps the official Linux AppImage (x86_64) in an FHS env and exposes both the `quiet-md` desktop GUI and the bundled `quiet` CLI |
 | `rakazo` | Self-hosted Rakazo server (API, worker, web app, migrations) and CLI, built from the upstream monorepo source |
+| `rakazo-desktop` | Rakazo desktop client (Electron); wraps the official x86_64 Linux AppImage in an FHS env with its desktop entry and icon |
 | `silverbullet-desktop` | SilverBullet Desktop, the closed-source Electron edition of the SilverBullet Markdown PKM app; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env (unfree: free for personal use and education, paid for work) |
 | `lightpanda` | Lightpanda headless browser for AI agents and automation (Zig + V8, CDP/WebDriver BiDi server, `fetch`/`serve`/`agent` modes); ships as a prebuilt upstream release binary pinned by version and per-arch hash, since upstream's Nix build compiles Zig 0.17 against a V8 archive |
 | `kero` | Kero terminal for coding agents, built from the pinned upstream release with libghostty-vt and Linux desktop integration |

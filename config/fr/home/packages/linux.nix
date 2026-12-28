@@ -86,6 +86,9 @@ with pkgs;
   # Task management (Linux-only AppImage wrapper)
   vicu
 
+  # Rakazo desktop client (Linux AppImage wrapper)
+  rakazo-desktop
+
   # Linux desktop
   emacs-pgtk
   libreoffice-qt6
