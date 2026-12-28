@@ -25,6 +25,7 @@ Current public building blocks include:
 - `homeManagerModules.direnv`: reusable Home Manager direnv module with configurable Poetry/devenv stdlib helpers
 - `homeManagerModules.termfilechooser`: reusable Home Manager module for `xdg-desktop-portal-termfilechooser`
 - `homeManagerModules.bb-app`: reusable Home Manager service for the BB server, with configurable package, bind host, and optional Tailscale URL discovery
+- `homeManagerModules.rakazo`: reusable Home Manager service for the self-hosted Rakazo server (API, worker, web app, migrations, generated secrets, and an optional local PostgreSQL cluster)
 - `homeManagerModules.beancount-io`: reusable Home Manager module for a scheduled `bea` ledger run (oneshot user unit plus timer), with configurable package, ledger, subcommand, environment, and calendar
 - `homeConfigs.fr`: public `fr` Home Manager config intended to be imported from a private configuration
 - `nixosConfigs.fr`: public `fr` NixOS config intended to be imported from a private configuration
@@ -44,6 +45,7 @@ Root flake exports them separately:
 - `homeManagerModules.direnv` exports `modules/home/programs/direnv.nix`
 - `homeManagerModules.termfilechooser` exports `modules/home/termfilechooser.nix`
 - `homeManagerModules.bb-app` exports `modules/home/bb-app.nix`
+- `homeManagerModules.rakazo` exports `modules/home/rakazo.nix`
 - `homeManagerModules.beancount-io` exports `modules/home/beancount-io.nix`
 - `nixosModules.k3sMicrovm` exports `modules/nixos/k3s-microvm.nix`
 - `nixosModules.tailscaleServe` exports `modules/nixos/tailscale-serve.nix`
@@ -118,6 +120,7 @@ Packages provided by the overlay:
 | `vicu-mobile` | Vicu for Android, built from upstream Kotlin/Compose/NDK source into a sideloadable release APK (debug-key signed) with the bundled whisper.cpp speech engine |
 | `hibi` | Hibi local-first Markdown and document editor; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env with its desktop entry, icon, and MIME types |
 | `quiet-md` | Quiet local-first notes and rich-text editor built with Rust + GPUI; wraps the official Linux AppImage (x86_64) in an FHS env and exposes both the `quiet-md` desktop GUI and the bundled `quiet` CLI |
+| `rakazo` | Self-hosted Rakazo server (API, worker, web app, migrations) and CLI, built from the upstream monorepo source |
 | `silverbullet-desktop` | SilverBullet Desktop, the closed-source Electron edition of the SilverBullet Markdown PKM app; wraps the official Linux AppImage (x86_64 + arm64) in an FHS env (unfree: free for personal use and education, paid for work) |
 | `lightpanda` | Lightpanda headless browser for AI agents and automation (Zig + V8, CDP/WebDriver BiDi server, `fetch`/`serve`/`agent` modes); ships as a prebuilt upstream release binary pinned by version and per-arch hash, since upstream's Nix build compiles Zig 0.17 against a V8 archive |
 | `kero` | Kero terminal for coding agents, built from the pinned upstream release with libghostty-vt and Linux desktop integration |

@@ -367,6 +367,7 @@
                 bb-connect
                 hibi
                 quiet-md
+                rakazo
                 lightpanda
                 kero
                 kimochi

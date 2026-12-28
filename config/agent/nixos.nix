@@ -460,6 +460,8 @@ in
         ".cache/pypoetry"
         ".config/pypoetry"
         ".local/share/pypoetry"
+        ".config/rakazo"
+        ".local/share/rakazo"
         ".prime"
         ".config/sops"
         ".ssh"

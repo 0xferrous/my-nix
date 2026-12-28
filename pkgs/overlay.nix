@@ -186,6 +186,7 @@ in
   vicu-mobile = final.callPackage ./vicu-mobile.nix { };
   hibi = final.callPackage ./hibi.nix { };
   quiet-md = final.callPackage ./quiet-md.nix { };
+  rakazo = final.callPackage ./rakazo.nix { };
   # Closed-source Electron edition of SilverBullet (unfree: free for personal
   # use, paid for work); wraps the official Linux AppImage.
   silverbullet-desktop = final.callPackage ./silverbullet-desktop.nix { };

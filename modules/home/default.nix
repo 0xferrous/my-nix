@@ -1,6 +1,7 @@
 {
   bb-app = import ./bb-app.nix;
   beancount-io = import ./beancount-io.nix;
+  rakazo = import ./rakazo.nix;
   symlinks = import ./symlinks.nix;
   skills = import ./skills.nix;
   termfilechooser = import ./termfilechooser.nix;

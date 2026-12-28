@@ -45,6 +45,7 @@ in
 {
   imports = [
     ../../modules/home/bb-app.nix
+    ../../modules/home/rakazo.nix
     ../../modules/home/programs/direnv.nix
     ../../modules/home/programs/foundry.nix
     ../../modules/home/programs/herdr-core.nix
@@ -193,6 +194,14 @@ in
     package = bbPackage;
     serverBindHost = "0.0.0.0";
     deriveUrlFromTailscale = true;
+  };
+
+  fr.services.rakazo = {
+    enable = true;
+    package = pkgs.rakazo;
+    # The agent VM has no Docker daemon; configure a remote provider in
+    # ~/.config/rakazo/rakazo.env when bot computers are needed.
+    sandboxProvider = "none";
   };
 
   systemd.user.services = {

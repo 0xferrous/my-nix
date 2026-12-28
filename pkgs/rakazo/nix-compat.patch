@@ -1,0 +1,42 @@
+--- a/apps/cli/package.json
++++ b/apps/cli/package.json
+@@ -11,7 +11,7 @@
+     "directory": "apps/cli"
+   },
+   "engines": {
+-    "node": "^24.24.0 || >=26.15.1"
++    "node": ">=24"
+   },
+   "publishConfig": {
+     "access": "public"
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,7 @@
+   "license": "Apache-2.0",
+   "packageManager": "pnpm@12.18.0",
+   "engines": {
+-    "node": "^24.24.0 || >=26.15.1"
++    "node": ">=24"
+   },
+   "scripts": {
+     "dev": "node scripts/dev.mjs",
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -5,7 +5,7 @@
+   - "infra/sandboxes/supervisor"
+   - "infra/updater"
+ 
+-engineStrict: true
++engineStrict: false
+ strictPeerDependencies: false
+ autoInstallPeers: true
+ saveExact: true
+@@ -24,8 +24,6 @@
+     - current
+   cpu:
+     - current
+-    - x64
+-    - arm64
+ 
+ overrides:
+   parse5@>=7 <8.1.1: 8.1.1
