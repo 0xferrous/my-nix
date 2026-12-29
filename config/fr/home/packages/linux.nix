@@ -76,6 +76,7 @@ with pkgs;
   gvisor
 
   # Systemd / D-Bus
+  libnotify
   libsecret
   showmethekey
 

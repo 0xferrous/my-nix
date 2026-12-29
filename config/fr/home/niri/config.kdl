@@ -33,7 +33,9 @@ input {
     // Omitting settings disables them, or leaves them at their default values.
     // All commented-out settings here are examples, not defaults.
     touchpad {
-        off
+        // Leave enabled so toggle-touchpad can turn the touchpad on; a config
+        // `off` overrides the runtime toggle.
+        // off
         tap
         // dwt
         // dwtp
@@ -460,7 +462,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // The laptop's PhoneLink key emits KEY_LINK_PHONE -> XF86LinkPhone.
-    XF86LinkPhone repeat=false { toggle-touchpad; }
+    XF86LinkPhone repeat=false { spawn-sh "nu --no-config-file ~/.config/niri/touchpad.nu"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
