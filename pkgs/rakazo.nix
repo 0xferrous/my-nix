@@ -21,7 +21,7 @@
 
 let
   pname = "rakazo";
-  version = "0.47.0";
+  version = "0.48.0";
   pnpm = pnpm_12;
   nodejs = nodejs_24;
   nodeArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x64";
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "elie222";
     repo = "rakazo";
     tag = "v${version}";
-    hash = "sha256-ytOyxmwaTQxnWjTMlH7rqYNZGJg+SAJEYJWMA9CMLWM=";
+    hash = "sha256-MnqLplIP6JL7et6W1xBtBG34QWZ17uznedtMyJWGVcY=";
   };
 
   patches = [ ./rakazo/nix-compat.patch ];
@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm;
     fetcherVersion = 5;
-    hash = "sha256-var6vnK0XqzAdOIv6aNQRBEz16I9I/QFq8O8BQqFfh0=";
+    hash = "sha256-YiG52hRPjMMX6p3zgSdq9bdzmbOTwRYHwNCH81L+H14=";
   };
 
   nativeBuildInputs = [
