@@ -38,17 +38,17 @@
 
 let
   pname = "kimochi";
-  version = "1.4.0";
+  version = "1.6.1";
 
   platform =
     {
       "x86_64-linux" = {
         asset = "amd64";
-        hash = "sha256-1YEtNg3bafpfF76vdaxNUANbWeoHrpNdpSI9CKRUKqc=";
+        hash = "sha256-4nzeYJ9rO/Z6quo1KHKaii15Y3ay+rKumXY0tuN3yiM=";
       };
       "aarch64-linux" = {
         asset = "arm64";
-        hash = "sha256-hSgW/57KYZAxrk3OLbyTcFev4aemr54LsXCsyIphyiw=";
+        hash = "sha256-ERvtbrACdbmjR/5hJEIRfJzl0NcGUahyxOnuTK/3A0g=";
       };
     }
     .${stdenv.hostPlatform.system}
