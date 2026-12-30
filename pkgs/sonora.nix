@@ -16,17 +16,17 @@
 
 let
   pname = "sonora";
-  version = "0.53.0";
+  version = "0.55.2";
 
   platform =
     {
       "x86_64-linux" = {
         asset = "x86_64";
-        hash = "sha256-E2l2kR6K/vRgqaYTRC2ZRR6VtfhIAI6t8N+EBYDGsKo=";
+        hash = "sha256-rxubbGDp2Boeykcb+cjUQuTZ5qx73NpbLt88Wwe1Hsk=";
       };
       "aarch64-linux" = {
         asset = "aarch64";
-        hash = "sha256-waEGMFOaF9pcvg4J4ptkR50aye84VFmn5n7WnEhHbrM=";
+        hash = "sha256-HbntWbmrEauXwdEvdE68d3PCak4bAN1XA4lPtNWwoac=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "sonora is unsupported on ${stdenv.hostPlatform.system}");
