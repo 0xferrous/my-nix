@@ -32,7 +32,7 @@
 
 let
   pname = "silverbullet-desktop";
-  version = "3.0.1";
+  version = "3.0.2";
   releaseBase = "https://release.silverbullet.md/electron/artifacts/${version}/linux";
 
   platform =
@@ -40,12 +40,12 @@ let
       "x86_64-linux" = {
         asset = "x64";
         elfArch = "x86_64";
-        hash = "sha512-gj58LNfA3dievWYp2haT8G2c4MHJzFc3rV+UdGIKXm/kDsgyrtRLOG1okjF9P2efxrT+kMWuaSelvVDeaw8eMA==";
+        hash = "sha512-qOmaVeSO8eyqlLp+CcvKiTyGz/KwzPxPdWz8Ret2gZ3/3Cu8XS5DglEPj8guNnKWoOnPwXB0p3xl0UnQpkMRWg==";
       };
       "aarch64-linux" = {
         asset = "arm64";
         elfArch = "arm64";
-        hash = "sha512-EPtk0159818XbjHbweHUc3TZjYF10uI3LCIg4DzFF9ngy8CnCRfk+KFzzfjVFt1262DB2FK7JC7HLNMW1bCvqA==";
+        hash = "sha512-bQcVIQgtYYRQt8mPnqltfrwbv0sSwt2vFEhRqWE7l+nEgMSCy8FnQfsy1P88/IyfhjMNELr0OJo1AnNUoAOSuQ==";
       };
     }
     .${stdenv.hostPlatform.system}
