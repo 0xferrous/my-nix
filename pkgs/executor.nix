@@ -23,17 +23,17 @@
 
 let
   pname = "executor";
-  version = "1.6.12";
+  version = "1.6.13";
 
   platform =
     {
       "x86_64-linux" = {
         asset = "linux-x64";
-        hash = "sha256-08kn15o8PM5qcD8rUd++TvwHg+Ghpkb9pHBrJ1ARQS0=";
+        hash = "sha256-8zzMuAjp+nATaIxJzplLx4V/jaZ4Woft72PK1jiVzwo=";
       };
       "aarch64-linux" = {
         asset = "linux-arm64";
-        hash = "sha256-w/QNIe4BVSMhByB6NO4Na9u4lpRFazSKQH3OCqPsLkw=";
+        hash = "sha256-gZDre6KKOnWvgmC7JMYVZY1wq6XiwsnStkd6acVmSmA=";
       };
     }
     .${stdenv.hostPlatform.system}
