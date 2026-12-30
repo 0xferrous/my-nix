@@ -14,7 +14,7 @@
 
 let
   pname = "rakazo-desktop";
-  version = "0.47.0";
+  version = "0.48.0";
 
   platform =
     {
@@ -25,7 +25,7 @@ let
 
   src = fetchurl {
     url = "https://github.com/elie222/rakazo/releases/download/v${version}/Rakazo-${version}.AppImage";
-    hash = "sha512-q/Ov2UKWmK3gLOjHXP976A6tvpUcSqGzLLBbazELfsd+Jp9gYrsN8xH5q4dXFZ/QfWatW+x42ufFEEu6uZEBUA==";
+    hash = "sha256-vqUNcCj+Y3iMb+O90L/ntf1vikTFJSl9ZTjcxyj6PMg=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
